@@ -27,8 +27,9 @@ const ogAlt = Astro.props.ogImageAlt ?? (lang === 'en'
   ? `${displayName} | Strategic UX designer and front-end developer in Chile`
   : `${displayName} | Diseñadora UX estratégica y desarrolladora front-end en Chile`);
 const isCaseStudy = entity?.['@type'] === 'CreativeWork';
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
-const analyticsEnabled = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(measurementId);
+const tagId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim()
+  || import.meta.env.PUBLIC_GTM_CONTAINER_ID?.trim() || '';
+const analyticsEnabled = import.meta.env.PROD && /^(G|GTM)-[A-Z0-9]+$/.test(tagId);
 
 const basePath = localePath(Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/', 'es');
 const esUrl = absolute(basePath);
@@ -168,7 +169,7 @@ const jsonLd = {
     <footer class="site-footer">
       <div class="container-wide">
         <p>&copy; {new Date().getFullYear()} frani.be</p>
-        {analyticsEnabled && <Analytics lang={lang} measurementId={measurementId} />}
+        {analyticsEnabled && <Analytics lang={lang} tagId={tagId} />}
         <p>{t(lang, 'footer.signature')}</p>
       </div>
     </footer>

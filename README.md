@@ -26,11 +26,30 @@ Antes de publicar, ejecuta `npm run check`, `npm run build` y `npm run preview`.
 
 ## Google Analytics 4
 
-En GitHub, crea `PUBLIC_GA_MEASUREMENT_ID` en **Settings > Secrets and variables > Actions > Variables** con el ID de medición del flujo web de GA4 y vuelve a ejecutar el despliegue. Es un identificador público, no una clave de API. Para probarlo localmente, define la misma variable en `.env.production` antes de compilar y usa `npm run preview`.
+GitHub Pages conecta frani.be directamente con `G-KMN89B4EGH` mediante `gtag.js`. La etiqueta registra la visita inicial automáticamente y los eventos del portafolio se envían a GA4 sin configurar etiquetas en Tag Manager. No añadas un segundo fragmento ni un `page_view` manual.
 
-Sin ID o en modo desarrollo no se muestra el aviso ni se carga Google. En producción, el sitio pide permiso antes de cargar la etiqueta y permite retirarlo en el pie de página. Respeta Do Not Track y Global Privacy Control.
+El sitio solo carga Google después de aceptar. Se puede retirar el permiso en el pie de página. Respeta Do Not Track y Global Privacy Control. En desarrollo y en compilaciones locales sin ID no se carga Google. Para probar el aviso sin mezclar tráfico con producción, usa un flujo de pruebas: `PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX npm run build` y luego `npm run preview`.
 
-- `generate_lead` registra una respuesta exitosa de Formspree, no el clic en Enviar. Márcalo como evento clave en GA4. Desactiva las interacciones automáticas con formularios en Medición mejorada si no quieres registrar intentos.
+Para cambiar el destino, define `PUBLIC_GA_MEASUREMENT_ID` en **Settings > Secrets and variables > Actions > Variables** y vuelve a desplegar. Si prefieres usar Tag Manager en lugar de GA4 directo, define solo `PUBLIC_GTM_CONTAINER_ID` (por ejemplo, `GTM-T4HT89GC`). Si hay dos IDs explícitos, tiene prioridad GA4 y no se carga el contenedor.
+
+### Solo si se usa Tag Manager
+
+1. En **Google Analytics > Administrar > Flujos de datos**, abre el flujo web de frani.be y copia el **ID de medición** (`G-...`).
+2. En Tag Manager, crea una **Etiqueta de Google** con ese ID y el activador **Inicialización: todas las páginas**. Esta etiqueta mide las visitas. No añadas otra etiqueta para `page_view`.
+3. Para las interacciones, crea una sola **Google Analytics: evento de GA4** con el mismo ID. Usa la variable integrada `{{Event}}` como nombre del evento y un activador **Evento personalizado** con coincidencia por expresión regular:
+
+   ```text
+   ^(book_call|contact_channel|contact_click|download_cv|download_paper|experience_filter|experience_index|experience_open|experience_step|experience_view|explore_experience|explore_projects|explore_services|generate_lead|language_change|menu_toggle|navigate|project_screens|project_source|project_visit|projects_index|read_paper|screenshot_full|screenshot_open|screenshot_step|services_index|social_click|talks_index|theme_change|view_project|view_service|watch_talk)$
+   ```
+
+4. Para enviar contexto, crea variables de capa de datos para `site_language`, `ui_section`, `ui_label`, `ui_state` y `method`. Asigna cada variable al parámetro del mismo nombre en la etiqueta de evento. Evita recoger URLs de contacto y valores de formularios con etiquetas adicionales o Medición mejorada.
+5. Prueba en **Vista previa**: al rechazar no se carga el contenedor; al aceptar debe aparecer una visita y, al abrir un proyecto, un solo `view_project`. Comprueba los eventos en DebugView de GA4 y usa **Enviar > Publicar** en Tag Manager.
+
+### Interpretar los eventos
+
+En **Flujos de datos > Web > Medición mejorada**, conviene desactivar clics salientes, descargas, búsquedas internas e interacciones con formularios. El sitio no tiene buscador y ya mide las acciones relevantes sin incluir datos de contacto. Para no enviar términos de búsqueda a Google, no se carga la etiqueta en páginas cuya URL contenga `q`, `s`, `search`, `query` o `keyword` como parámetro.
+
+- `generate_lead` registra una respuesta exitosa de Formspree, no el clic en Enviar. Márcalo como evento clave en GA4.
 - `book_call` registra la apertura del calendario, no una reserva confirmada. `contact_channel` y `social_click` identifican el canal sin incluir direcciones ni teléfonos.
 - `view_project`, `project_visit`, `screenshot_open`, `view_service`, `download_cv`, `experience_filter`, `experience_view`, `language_change` y `theme_change` miden acciones de navegación.
 - `read_paper` y `download_paper` distinguen los clics para abrir y descargar el manuscrito. No miden la lectura ni confirman que la descarga haya finalizado.

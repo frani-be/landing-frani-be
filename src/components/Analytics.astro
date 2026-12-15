@@ -1,8 +1,8 @@
 ---
 import type { Lang } from '../i18n/ui';
 
-interface Props { lang: Lang; measurementId: string }
-const { lang, measurementId } = Astro.props;
+interface Props { lang: Lang; tagId: string }
+const { lang, tagId } = Astro.props;
 const copy = {
   es: {
     settings: 'Preferencias de analítica',
@@ -22,7 +22,7 @@ const copy = {
 <button id="analytics-settings" type="button" aria-controls="analytics-choice" aria-expanded="false" hidden>
   {copy.settings}
 </button>
-<aside id="analytics-choice" aria-label={copy.settings} data-id={measurementId} hidden>
+<aside id="analytics-choice" aria-label={copy.settings} data-id={tagId} hidden>
   <p>{copy.notice}</p>
   <div>
     <button class="btn btn-secondary" type="button" value="denied">{copy.decline}</button>
