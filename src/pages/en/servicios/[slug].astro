@@ -1,10 +1,9 @@
 ---
 import ServicioDetailView from '../../../views/ServicioDetailView.astro';
 
-export function getStaticPaths() {
-  const slugs = ['desarrollo-web', 'estrategia-ux', 'clases-particulares'];
-  return slugs.map(slug => ({ params: { slug }, props: { slug } }));
-}
+import { servicePaths } from '../../../scripts/serviceIcons';
+
+export const getStaticPaths = servicePaths;
 
 const { slug } = Astro.props;
 ---

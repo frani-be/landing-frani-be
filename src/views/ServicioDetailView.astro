@@ -1,10 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaSection from '../components/CtaSection.astro';
-import { serviceIcons } from '../scripts/serviceIcons';
-import { localePath, type Lang } from '../i18n/ui';
+import { serviceIcons, type ServiceSlug } from '../scripts/serviceIcons';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { calendarUrl } from '../utils/paths';
 
-interface Props { lang: Lang; slug: string; }
+interface Props { lang: Lang; slug: ServiceSlug; }
 const { lang, slug } = Astro.props;
 
 interface Service {
@@ -15,7 +17,7 @@ interface Service {
   cta: string;
 }
 
-const servicesEs: Record<string, Service> = {
+const servicesEs: Record<ServiceSlug, Service> = {
   'desarrollo-web': {
     title: 'Desarrollo web',
     tagline: 'Sitios rápidos, accesibles y a medida, sin plantillas genéricas.',
@@ -60,7 +62,7 @@ const servicesEs: Record<string, Service> = {
   },
 };
 
-const servicesEn: Record<string, Service> = {
+const servicesEn: Record<ServiceSlug, Service> = {
   'desarrollo-web': {
     title: 'Web development',
     tagline: 'Fast, accessible, custom-built sites, no generic templates.',
@@ -109,14 +111,13 @@ const services = lang === 'en' ? servicesEn : servicesEs;
 const service = services[slug];
 
 const serviceJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Service',
   name: service.title,
   description: service.tagline,
   serviceType: service.title,
-  url: new URL(localePath(`/servicios/${slug}`, lang), 'https://frani.be').href,
+  url: new URL(localePath(`/servicios/${slug}`, lang), Astro.site).href,
   areaServed: { '@type': 'Country', name: 'Chile' },
-  provider: { '@id': 'https://frani.be/#persona' },
+  provider: { '@id': new URL('/#persona', Astro.site).href },
 };
 
 const copy = {
@@ -129,7 +130,6 @@ const copy = {
     otherService: '¿Buscas otro servicio?',
     allServices: 'Ver todos los servicios',
     bookCall: 'Agendar videollamada',
-    servicesPath: 'servicios',
   },
   en: {
     includes: "What's included?",
@@ -140,35 +140,35 @@ const copy = {
     otherService: 'Looking for another service?',
     allServices: 'View all services',
     bookCall: 'Book a video call',
-    servicesPath: 'servicios',
   },
 }[lang];
 ---
 
 <BaseLayout
-  title={lang === 'en' ? `${service.title} | Frani Medina` : `${service.title} en Chile | Frani Medina`}
-  description={`${service.tagline} ${lang === 'en' ? 'Service by Francisca Medina, strategic UX designer and front-end engineer.' : 'Servicio a cargo de Francisca Medina, diseñadora UX estratégica y front-end engineer.'}`}
+  title={lang === 'en' ? service.title : `${service.title} en Chile`}
+  description={`${service.tagline} ${lang === 'en' ? 'Book a call with Frani, UX designer and front-end developer in Chile.' : 'Agenda una llamada con Frani, diseñadora UX y desarrolladora front-end en Chile.'}`}
+  keywords={[service.title, ...service.bullets.slice(0, 2)]}
+  entity={serviceJsonLd}
   lang={lang}
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(serviceJsonLd)} />
-  <!-- Encabezado editorial compacto: path mono + ícono + título + CTA -->
-  <header class="svc-detail-hero bg-surface">
+  <header class="section-block-sm border-b border-border-soft" data-location="service_header">
     <div class="container-mid">
-      <nav class="mono-path mb-10" aria-label={lang === 'en' ? 'Path' : 'Ruta'}>
-        <a href={localePath('/', lang)}>~</a>
-        <span class="mono-path-sep" aria-hidden="true">/</span>
-        <a href={localePath('/servicios', lang)}>{copy.servicesPath}</a>
-        <span class="mono-path-sep" aria-hidden="true">/</span>
-        <span aria-current="page">{slug}</span>
+      <nav class="mono-path mb-10" aria-label={t(lang, 'breadcrumb')}>
+        <a href={localePath('/', lang)}>{t(lang, 'nav.index')}</a>
+        <span aria-hidden="true">/</span>
+        <a href={localePath('/servicios', lang)}>{t(lang, 'nav.services')}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{service.title}</span>
       </nav>
-      <div class="svc-detail-head" data-reveal>
-        <img src={serviceIcons[slug as keyof typeof serviceIcons]} alt="" aria-hidden="true" class="svc-detail-icon" />
+      <div class="svc-detail-head">
+        <Image src={serviceIcons[slug]} width={108} densities={[1, 2]} alt="" class="svc-detail-icon" loading="eager" />
         <div class="min-w-0">
           <h1 class="svc-detail-title">{service.title}</h1>
           <p class="svc-detail-tagline">{service.tagline}</p>
         </div>
         <a
-          href="https://calendar.app.google/NjSZEbvWrLfj56wy6"
+          href={calendarUrl}
+          data-event="book_call"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary svc-detail-cta"
@@ -201,7 +201,9 @@ const copy = {
             <p class="text-custom-black font-semibold mb-2">{copy.doubtsTitle}</p>
             <p class="text-custom-dark-gray text-sm mb-4">{copy.doubtsText}</p>
             <a
-              href="https://calendar.app.google/NjSZEbvWrLfj56wy6"
+              href={calendarUrl}
+              data-location="service_details"
+              data-event="book_call"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
@@ -217,13 +219,56 @@ const copy = {
     primaryLabel={copy.allServices}
     primaryHref={localePath('/servicios', lang)}
     secondaryLabel={copy.bookCall}
-    secondaryHref="https://calendar.app.google/NjSZEbvWrLfj56wy6"
+    secondaryHref={calendarUrl}
     bg="bg-custom-light-grey"
     lang={lang}
   />
 </BaseLayout>
 
-<script>
-  import { initReveal } from '../scripts/reveal';
-  initReveal();
-</script>
+<style>
+.svc-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.svc-detail-icon {
+  width: 6.75rem;
+  height: 6.75rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+}
+.svc-detail-title {
+  font-family: var(--font-titles);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: var(--color-custom-black);
+}
+.svc-detail-tagline {
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-custom-dark-gray);
+  max-width: 34rem;
+}
+.svc-detail-cta {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 850px) {
+  .svc-detail-head {
+    flex-wrap: wrap;
+    gap: 1.1rem;
+  }
+  .svc-detail-icon {
+    width: 4rem;
+    height: 4rem;
+  }
+  .svc-detail-cta {
+    margin-left: 0;
+    margin-top: 0.35rem;
+  }
+}
+</style>

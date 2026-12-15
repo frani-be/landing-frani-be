@@ -1,15 +1,30 @@
 ---
+import { Image } from 'astro:assets';
+import working from '../assets/trabajando.webp';
+import professional from '../assets/icons/pilar-codigo.webp';
+import teaching from '../assets/icons/clases-particulares.webp';
+import community from '../assets/icons/pilar-comunidad.webp';
+import education from '../assets/icons/pilar-docencia.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ExperienceList from '../components/ExperienceList.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
-import { localePath, t, type Lang } from '../i18n/ui';
+import { colors, getTimeline } from '../i18n/timeline';
+import { t, type Lang } from '../i18n/ui';
+import '../styles/timeline.css';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
+const items = getTimeline(lang);
+const now = new Date().getFullYear();
+const first = Math.min(...items.map(item => parseInt(item.startDate)));
+const years = Array.from({ length: now - first + 1 }, (_, i) => now - i);
+const filterIcons = { laboral: professional, docencia: teaching, voluntariados: community, academica: education };
 
 const copy = {
   es: {
-    title: 'Trayectoria en UX, front-end y docencia | Frani Medina',
-    description: 'Experiencia profesional de Francisca Medina: más de 10 años en diseño UX, desarrollo front-end, docencia universitaria y comunidades STEAM en Chile.',
+    title: 'Trayectoria en UX, front-end y docencia',
+    description: 'Experiencia profesional de Frani: más de 10 años en diseño UX, desarrollo front-end, docencia universitaria y comunidades STEAM en Chile.',
     h1: 'Mi trayectoria',
     lead: 'Diseño, desarrollo, docencia y comunidad: un mismo recorrido entre productos digitales, aulas y espacios STEAM.',
     ctaExplore: 'Explorar experiencias',
@@ -18,11 +33,13 @@ const copy = {
     ctaCvAria: 'Descargar CV en formato PDF',
     illusAlt: 'Ilustración de Frani frente a un tablero de trabajo, ordenando tarjetas que conectan diseño y código',
     pillars: [
-      { filter: 'laboral', color: '#2555a3', icon: '/images/icons/pilar-codigo.webp', cat: 'Profesional', title: 'Diseño + código', desc: 'Diseño y desarrollo productos digitales, conectando necesidades de las personas con objetivos de negocio.' },
-      { filter: 'docencia', color: '#7d1fc7', icon: '/images/icons/clases-particulares.webp', cat: 'Docencia', title: 'Aprender compartiendo', desc: 'Enseño diseño, UX y programación en universidades, bootcamps y clases personalizadas.' },
-      { filter: 'voluntariados', color: '#bd2c97', icon: '/images/icons/pilar-comunidad.webp', cat: 'Comunidad', title: 'Crecer en comunidad', desc: 'Participo en voluntariados y mentorías para abrir más espacios en tecnología.' },
-      { filter: 'academica', color: '#9f2eba', icon: '/images/icons/pilar-docencia.webp', cat: 'Formación', title: 'Curiosidad en movimiento', desc: 'Nutro una mirada interdisciplinaria con formación en diseño, UX y desarrollo de software.' },
-    ],
+      { filter: 'laboral', cat: 'Profesional', title: 'Diseño + código', desc: 'Diseño y desarrollo productos digitales para empresas, artistas y organizaciones.' },
+      { filter: 'docencia', cat: 'Docencia', title: 'Aprender compartiendo', desc: 'Enseño diseño, UX y programación en universidades, bootcamps y clases personalizadas.' },
+      { filter: 'voluntariados', cat: 'Comunidad', title: 'Crecer en comunidad', desc: 'Participo en voluntariados y mentorías para abrir más espacios en tecnología.' },
+      { filter: 'academica', cat: 'Formación', title: 'Curiosidad en movimiento', desc: 'Mi formación reúne diseño, UX y desarrollo de software.' },
+    ] as const,
+    current: 'Actualmente',
+    empty: 'Selecciona al menos un ámbito para ver experiencias.',
     viewToggle: 'Cambiar vista del recorrido',
     viewGantt: 'Línea de tiempo',
     viewList: 'Lista',
@@ -36,8 +53,8 @@ const copy = {
     navNextAria: 'Siguiente experiencia',
   },
   en: {
-    title: 'Experience in UX, Front-End & Teaching | Frani Medina',
-    description: "Francisca Medina's professional experience: 10+ years across UX design, front-end development, university teaching and STEAM communities in Chile.",
+    title: 'Experience in UX, Front-End & Teaching',
+    description: "Frani's professional experience: 10+ years across UX design, front-end development, university teaching and STEAM communities in Chile.",
     h1: 'My experience',
     lead: 'Design, development, teaching and community: a single journey across digital products, classrooms and STEAM spaces.',
     ctaExplore: 'Explore experiences',
@@ -46,11 +63,13 @@ const copy = {
     ctaCvAria: 'Download CV as PDF',
     illusAlt: 'Illustration of Frani in front of a work board, sorting cards connecting design and code',
     pillars: [
-      { filter: 'laboral', color: '#2555a3', icon: '/images/icons/pilar-codigo.webp', cat: 'Professional', title: 'Design + code', desc: 'I design and build digital products, connecting people\u2019s needs with business goals.' },
-      { filter: 'docencia', color: '#7d1fc7', icon: '/images/icons/clases-particulares.webp', cat: 'Teaching', title: 'Learning by sharing', desc: 'I teach design, UX and programming at universities, bootcamps and personalized classes.' },
-      { filter: 'voluntariados', color: '#bd2c97', icon: '/images/icons/pilar-comunidad.webp', cat: 'Community', title: 'Growing in community', desc: 'I volunteer and mentor to open more doors into technology.' },
-      { filter: 'academica', color: '#9f2eba', icon: '/images/icons/pilar-docencia.webp', cat: 'Education', title: 'Curiosity in motion', desc: 'I nurture an interdisciplinary perspective with studies in design, UX and software development.' },
-    ],
+      { filter: 'laboral', cat: 'Professional', title: 'Design + code', desc: 'I design and build digital products for companies, artists and organizations.' },
+      { filter: 'docencia', cat: 'Teaching', title: 'Learning by sharing', desc: 'I teach design, UX and programming at universities, bootcamps and in private classes.' },
+      { filter: 'voluntariados', cat: 'Community', title: 'Growing together', desc: 'I volunteer and mentor to open more doors into technology.' },
+      { filter: 'academica', cat: 'Education', title: 'Curiosity in motion', desc: 'My training connects design, UX and software development.' },
+    ] as const,
+    current: 'Currently',
+    empty: 'Choose at least one area to see my experience.',
     viewToggle: 'Change journey view',
     viewGantt: 'Timeline',
     viewList: 'List',
@@ -69,471 +88,164 @@ const copy = {
 <BaseLayout
   title={copy.title}
   description={copy.description}
+  keywords={lang === 'es'
+    ? ['experiencia front-end', 'diseño UX', 'docencia en tecnología', 'comunidades STEAM']
+    : ['front-end experience', 'UX design', 'teaching technology', 'STEAM communities']}
   lang={lang}
 >
-  <!-- Banner púrpura compartido con ilustración propia -->
-  <header class="page-hero page-hero-left relative overflow-hidden text-white pt-40 pb-16 lg:pb-24">
-    <div class="container-wide relative z-[1] flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
-      <div class="w-full lg:w-[55%] text-center lg:text-left">
-        <nav class="page-hero-path" aria-label={lang === 'en' ? 'Path' : 'Ruta'} data-reveal>
-          <a href={localePath('/', lang)} aria-label={t(lang, 'breadcrumb.home')}>~</a>
-          <span class="sep">/</span>
-          <span class="current">trayectoria</span>
-        </nav>
-        <h1 class="page-hero-title" data-reveal data-reveal-delay="120">
-          {copy.h1}
-        </h1>
-        <p class="page-hero-subtitle" data-reveal data-reveal-delay="260">
-          {copy.lead}
-        </p>
-        <div class="flex flex-wrap gap-4 mt-8 justify-center lg:justify-start" data-reveal data-reveal-delay="380">
-          <a href="#recorrido" class="btn btn-outline-white">{copy.ctaExplore}<ArrowIcon name="down" class="btn-arrow" /></a>
-          <a
-            href={copy.ctaCvHref}
-            download
-            class="btn btn-tertiary"
-            aria-label={copy.ctaCvAria}
-          >{copy.ctaCv}<ArrowIcon name="upRight" class="btn-arrow" /></a>
-        </div>
-      </div>
-      <div class="w-full lg:w-[45%] flex justify-center" data-reveal data-reveal-delay="300">
-        <div class="hero-illus">
-          <div class="hero-blob" aria-hidden="true"></div>
-          <img
-            src="/images/trabajando.webp"
-            alt={copy.illusAlt}
-            width="1200"
-            height="1200"
-            class="hero-illus-img"
-          />
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <section class="pt-10 pb-20 bg-custom-light-grey">
+  <PageHero lang={lang} section={t(lang, 'nav.experience')} title={copy.h1} text={copy.lead} image={working} alt={copy.illusAlt} accent="mint">
+    <a href="#recorrido" class="btn btn-primary" data-event="explore_experience">
+      {copy.ctaExplore}<ArrowIcon name="down" class="btn-arrow btn-arrow--down" />
+    </a>
+    <a href={copy.ctaCvHref} download class="btn btn-secondary" aria-label={copy.ctaCvAria} data-event="download_cv" data-label={lang}>
+      {copy.ctaCv}<ArrowIcon name="download" />
+    </a>
+  </PageHero>
+  <section class="section-block-sm bg-custom-light-grey" id="recorrido" data-location="experience">
     <div class="container-wide">
 
-      <!-- 4 Pillars: categorías + filtros -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12 max-w-[1100px] mx-auto" id="pillar-filters">
-        {copy.pillars.map((p, i) => (
-          <button class="pillar-card" data-filter={p.filter} style={`--category-color:${p.color}`} data-reveal data-reveal-delay={String(i * 100)} aria-pressed="true">
+        {copy.pillars.map(p => (
+          <button class="pillar-card selected" data-filter={p.filter} style={`--category-color:${colors[p.filter]}`} aria-pressed="true" data-event="experience_filter" data-label={p.filter}>
             <span class="pillar-box">
               <span class="pillar-check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
               </span>
-              <img src={p.icon} alt="" loading="lazy" class="pillar-icon" />
+              <Image src={filterIcons[p.filter]} width={48} densities={[1, 2]} alt="" loading="lazy" class="pillar-icon" />
               <span class="pillar-cat">{p.cat}</span>
-              <h2 class="pillar-title">{p.title}</h2>
-              <p class="pillar-desc">{p.desc}</p>
+              <strong class="pillar-title">{p.title}</strong>
+              <span class="pillar-desc">{p.desc}</span>
             </span>
           </button>
         ))}
       </div>
 
-      <!-- Actualmente -->
-      <div id="recorrido" class="max-w-[820px] mx-auto mt-6 scroll-mt-24"></div>
-
-      <!-- Toggle de vista, bajo el bloque actualmente -->
-      <div class="flex justify-end max-w-[820px] mx-auto mb-6">
+      <div class="current-block mb-10 max-w-[1060px] mx-auto">
+        <h2 class="current-block-title">{copy.current}</h2>
+        {items.filter(i => i.current).map(item => (
+          <button class="current-item" data-target={`exp-${item.id}`} data-category={item.category} style={`--category-color:${item.color}`} data-event="experience_open" data-label={item.id}>
+            <span class="dot"></span>
+            <span class="role">{item.title}</span>
+            <span class="org">{item.company}</span>
+          </button>
+        ))}
+      </div>
+      <div class="flex justify-end mb-5">
         <div class="view-toggle" role="group" aria-label={copy.viewToggle}>
-          <button class="view-btn" data-view="gantt" aria-pressed="false">{copy.viewGantt}</button>
-          <button class="view-btn active" data-view="list" aria-pressed="true">{copy.viewList}</button>
+          <button class="view-btn active" data-view="list" aria-pressed="true" data-event="experience_view" data-label="list">{copy.viewList}</button>
+          <button class="view-btn" data-view="gantt" aria-pressed="false" data-event="experience_view" data-label="timeline">{copy.viewGantt}</button>
         </div>
       </div>
-
-      <!-- Línea de tiempo con carriles (ancho completo) -->
-      <div id="gantt-scroll" class="gantt-scroll w-screen relative left-1/2 -translate-x-1/2 px-4 md:px-8" hidden>
-        <div id="gantt-container" class="gantt"></div>
+      <p class="list-empty" role="status" hidden>{copy.empty}</p>
+      <ExperienceList lang={lang} />
+      <div id="gantt-scroll" class="gantt-scroll" hidden>
+        <div class="gantt" style={`--years:${years.length}`}>
+          <div class="g-grid">{years.map(y => <div class="g-year"><span>{y}</span></div>)}</div>
+          <div class="g-lanes">
+            {items.map(item => (
+              <button
+                class="g-band" data-category={item.category} data-target={`exp-${item.id}`}
+                style={`--category-color:${item.color}; grid-row:${now - (item.current ? now : parseInt(item.endDate)) + 1} / ${now - parseInt(item.startDate) + 2}`}
+                data-event="experience_open" data-label={item.id}
+              >
+                <span class="g-band-title">{item.title}</span>
+                <span class="g-band-org">{item.company}</span>
+                <span class="g-band-dates">{item.years}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-
-      <!-- Vista lista -->
-      <div id="list-container" class="list-view max-w-[820px] mx-auto"></div>
-
-      <!-- Panel de detalle -->
-      <div id="gantt-backdrop" class="gantt-backdrop" hidden></div>
-      <aside id="gantt-panel" class="gantt-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label={copy.panelLabel} tabindex="-1">
-        <button id="gantt-close" class="gantt-close" aria-label={copy.closeLabel}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <dialog id="gantt-panel" class="gantt-panel" aria-label={copy.panelLabel}>
+        <button id="gantt-close" class="gantt-close" aria-label={copy.closeLabel} autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
-        <div id="gantt-panel-content" class="g-panel-scroll"></div>
+        <div class="g-panel-scroll" aria-live="polite"></div>
         <nav class="g-panel-nav" aria-label={copy.navLabel}>
-          <button id="panel-prev" class="panel-nav-btn" type="button" aria-label={copy.navPrevAria} disabled>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            {copy.navPrev}
+          <button id="panel-prev" class="panel-nav-btn" aria-label={copy.navPrevAria} data-event="experience_step" data-label="previous">
+            <ArrowIcon name="left" />{copy.navPrev}
           </button>
-          <button id="panel-next" class="panel-nav-btn" type="button" aria-label={copy.navNextAria} disabled>
-            {copy.navNext}
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          <button id="panel-next" class="panel-nav-btn" aria-label={copy.navNextAria} data-event="experience_step" data-label="next">
+            {copy.navNext}<ArrowIcon name="right" />
           </button>
         </nav>
-      </aside>
+      </dialog>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  import { initReveal } from '../scripts/reveal';
-  initReveal();
-</script>
+  const timeline = document.getElementById('recorrido')!;
+  const list = document.getElementById('list-container')!;
+  const gantt = document.getElementById('gantt-scroll')!;
+  // The list is newest first, but "Next" in the dialog moves forward in time.
+  const entries = [...list.querySelectorAll('details')].reverse();
+  const panel = document.querySelector<HTMLDialogElement>('#gantt-panel')!;
+  const content = panel.querySelector<HTMLElement>('.g-panel-scroll')!;
+  const prev = panel.querySelector<HTMLButtonElement>('#panel-prev')!;
+  const next = panel.querySelector<HTMLButtonElement>('#panel-next')!;
+  let visible = entries;
+  let selected = 0;
 
-<script>
-  import { svgIcon } from '../scripts/icons';
-  import { clientStrings, clientLang } from '../i18n/client';
-
-  interface TimelineItem {
-    id: number;
-    title: string;
-    company: string;
-    location: string;
-    startDate: string;
-    endDate: string;
-    category: string;
-    description: string;
-  }
-
-  const lang = clientLang();
-  const S = clientStrings[lang];
-
-  const fillIcon = (inner: string) =>
-    `<svg viewBox="0 0 24 24" fill="currentColor" class="cat-icon" aria-hidden="true">${inner}</svg>`;
-
-  const CATEGORIES: Record<string, { label: string; color: string; icon: string }> = {
-    laboral:       { label: S['cat.laboral'],       color: '#2555a3', icon: fillIcon('<path fill-rule="evenodd" d="M3 4.5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Zm1.5 3v7h15v-7h-15Z"/><path d="M10.5 18.5h3l.7 2H9.8l.7-2Z"/><path d="M8 21.5h8v1H8Z"/><path d="m9.3 8.6-2.1 2.1 2.1 2.1 1.2-1.2-1.5-1.5 1.5-1.5-1.2-1.3Z"/><path d="m14.7 8.6 2.1 2.1-2.1 2.1-1.2-1.2 1.5-1.5-1.5-1.5 1.2-1.3Z"/>') },
-    docencia:      { label: S['cat.docencia'],      color: '#7d1fc7', icon: fillIcon('<path d="M4 4.5h5a4 4 0 0 1 3 1.7A4 4 0 0 1 15 4.5h5V19h-5a3 3 0 0 0-3 1.5A3 3 0 0 0 9 19H4z"/>') },
-    voluntariados: { label: S['cat.voluntariados'], color: '#bd2c97', icon: fillIcon('<path d="M21 4.2v15.6L4.6 14.3H3.5a1.5 1.5 0 0 1-1.5-1.5v-1.6a1.5 1.5 0 0 1 1.5-1.5h1.1L21 4.2Z"/><path d="M8.8 15.3a3 3 0 1 1-5.9-1.2l5.9 1.2Z"/><path d="M17.8 10.2a2.9 2.9 0 0 1 0 3.6l-1.2-.7v-2.2l1.2-.7Z"/>') },
-    academica:     { label: S['cat.academica'],     color: '#9f2eba', icon: fillIcon('<path d="M12 4.6 1.6 9.5 12 14.4l8.4-3.7v4.8h1.8V9.7L12 4.6Z"/><path d="M5.8 12.2v3.6c0 1.5 2.8 2.7 6.2 2.7s6.2-1.2 6.2-2.7v-3.6L12 15.9l-6.2-3.7Z"/>') },
-  };
-
-  const MONTHS = S.months;
-
-  function formatRange(start: string, end: string) {
-    const s = start.slice(0, 4);
-    const e = end === 'actualidad' ? S.present : end.slice(0, 4);
-    return s === e ? s : `${s}–${e}`;
-  }
-
-  function formatFull(d: string) {
-    if (d === 'actualidad') return S.present;
-    const [y, m] = d.split('-');
-    return `${MONTHS[parseInt(m) - 1]} ${y}`;
-  }
-
-  function processBoldText(text: string) {
-    return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/__(.*?)__/g, '<strong>$1</strong>');
-  }
-
-  function parseMarkdown(text: string) {
-    if (!text) return '';
-    const lines = text.split('\n');
-    let inList = false;
-    const result: string[] = [];
-    const hasListItems = lines.some(l => l.trim().startsWith('- '));
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (line.startsWith('- ')) {
-        if (!inList) { result.push('<ul class="timeline-list">'); inList = true; }
-        result.push(`<li>${processBoldText(line.substring(2))}</li>`);
-      } else {
-        if (inList) { result.push('</ul>'); inList = false; }
-        if (line) {
-          if (hasListItems) {
-            result.push(`<p>${processBoldText(line)}</p>`);
-          } else {
-            if (result.length === 0) result.push('<p>');
-            result.push(processBoldText(line));
-            if (i < lines.length - 1 && lines[i + 1].trim()) result.push(' ');
-          }
-        }
-      }
+  function openEntry(index: number) {
+    const entry = visible[index];
+    if (!entry) return;
+    selected = index;
+    panel.style.setProperty('--category-color', entry.style.getPropertyValue('--category-color'));
+    content.replaceChildren(entry.querySelector('.experience-detail')!.cloneNode(true));
+    content.scrollTop = 0;
+    prev.disabled = index === 0;
+    next.disabled = index === visible.length - 1;
+    if (!panel.open) {
+      panel.showModal();
+    } else if (!panel.contains(document.activeElement) || document.activeElement?.matches(':disabled')) {
+      (prev.disabled ? next : prev).focus();
     }
-    if (inList) result.push('</ul>');
-    if (!hasListItems && result.length > 0) result.push('</p>');
-    return result.join('');
   }
 
-  let allItems: TimelineItem[] = [];
-  const isCurrent = (i: TimelineItem) => i.endDate === 'actualidad';
-
-  /* ---- Panel lateral ---- */
-  const panel = document.getElementById('gantt-panel') as HTMLElement;
-  const panelContent = document.getElementById('gantt-panel-content') as HTMLElement;
-  const backdrop = document.getElementById('gantt-backdrop') as HTMLElement;
-  const prevBtn = document.getElementById('panel-prev') as HTMLButtonElement;
-  const nextBtn = document.getElementById('panel-next') as HTMLButtonElement;
-
-  let lastTrigger: HTMLElement | null = null;
-  let openItemId: number | null = null;
-
-  const byEndDesc = (a: TimelineItem, b: TimelineItem) =>
-    new Date(b.endDate + '-01').getTime() - new Date(a.endDate + '-01').getTime();
-  const byStartDesc = (a: TimelineItem, b: TimelineItem) =>
-    new Date(b.startDate + '-01').getTime() - new Date(a.startDate + '-01').getTime();
-  /* Orden canónico compartido por lista, "actualmente" y navegación del panel */
-  const orderItems = (items: TimelineItem[]) => [
-    ...items.filter(isCurrent).sort(byStartDesc),
-    ...items.filter(i => !isCurrent(i)).sort(byEndDesc),
-  ];
-
-  function navItems() {
-    return orderItems(allItems.filter(i => activeFilters.has(i.category)));
-  }
-
-  function updatePanelNav() {
-    const nav = navItems();
-    const idx = nav.findIndex(i => i.id === openItemId);
-    prevBtn.disabled = idx <= 0;
-    nextBtn.disabled = idx === -1 || idx >= nav.length - 1;
-  }
-
-  function stepPanel(dir: -1 | 1) {
-    const nav = navItems();
-    const next = nav[nav.findIndex(i => i.id === openItemId) + dir];
-    if (next) selectBand(next.id);
-  }
-
-  function openPanel(item: TimelineItem) {
-    const cat = CATEGORIES[item.category] || { label: item.category, color: '#5c5766', icon: '' };
-    panel.style.setProperty('--category-color', cat.color);
-    panelContent.style.setProperty('--category-color', cat.color);
-    panelContent.innerHTML = `
-      <span class="timeline-category mb-3" style="--category-color:${cat.color}">${cat.icon}${cat.label}</span>
-      <h3 class="g-panel-title">${item.title}</h3>
-      <p class="g-panel-meta">${item.company} • ${item.location}</p>
-      <p class="g-panel-dates">${formatFull(item.startDate)} - ${formatFull(item.endDate)}</p>
-      <div class="timeline-description expanded text-custom-black leading-relaxed g-panel-desc">${parseMarkdown(item.description)}</div>`;
-    if (!panel.classList.contains('open') && document.activeElement instanceof HTMLElement) lastTrigger = document.activeElement;
-    openItemId = item.id;
-    updatePanelNav();
-    panelContent.scrollTop = 0;
-    panel.classList.add('open');
-    panel.setAttribute('aria-hidden', 'false');
-    backdrop.hidden = false;
-    document.body.style.overflow = 'hidden';
-    panel.focus();
-  }
-
-  function closePanel() {
-    const wasOpen = panel.classList.contains('open');
-    panel.classList.remove('open');
-    panel.setAttribute('aria-hidden', 'true');
-    backdrop.hidden = true;
-    openItemId = null;
-    document.body.style.overflow = '';
-    document.querySelectorAll('.g-band.selected').forEach(b => b.classList.remove('selected'));
-    if (wasOpen && lastTrigger) lastTrigger.focus();
-  }
-
-  document.getElementById('gantt-close')?.addEventListener('click', closePanel);
-  backdrop.addEventListener('click', closePanel);
-  prevBtn.addEventListener('click', () => stepPanel(-1));
-  nextBtn.addEventListener('click', () => stepPanel(1));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closePanel();
-    else if (panel.classList.contains('open') && e.key === 'ArrowLeft') stepPanel(-1);
-    else if (panel.classList.contains('open') && e.key === 'ArrowRight') stepPanel(1);
+  timeline.addEventListener('click', e => {
+    if (!(e.target instanceof Element)) return;
+    const trigger = e.target.closest<HTMLElement>('summary, [data-target]');
+    if (!trigger) return;
+    e.preventDefault();
+    const id = trigger.dataset.target || trigger.closest('details')?.id;
+    openEntry(visible.findIndex(item => item.id === id));
+  });
+  panel.querySelector('#gantt-close')!.addEventListener('click', () => panel.close());
+  panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
+  prev.addEventListener('click', () => openEntry(selected - 1));
+  next.addEventListener('click', () => openEntry(selected + 1));
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') prev.click();
+    if (e.key === 'ArrowRight') next.click();
   });
 
-  function selectBand(id: number, scroll = false) {
-    document.querySelectorAll('.g-band.selected').forEach(b => b.classList.remove('selected'));
-    const band = document.querySelector<HTMLElement>(`.g-band[data-id="${id}"]`);
-    if (band) {
-      band.classList.add('selected');
-      if (scroll) band.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const views = timeline.querySelectorAll<HTMLButtonElement>('[data-view]');
+  function updateView() {
+    const isList = timeline.querySelector('[data-view="list"]')?.getAttribute('aria-pressed') === 'true';
+    list.hidden = !isList;
+    gantt.hidden = isList || !visible.length;
+    timeline.querySelector<HTMLElement>('.list-empty')!.hidden = visible.length > 0;
+  }
+  views.forEach(button => button.addEventListener('click', () => {
+    for (const view of views) {
+      view.classList.toggle('active', view === button);
+      view.setAttribute('aria-pressed', String(view === button));
     }
-    const item = allItems.find(i => i.id === id);
-    if (item) openPanel(item);
-  }
-
-  /* ---- Bloque "Actualmente" ---- */
-  function renderCurrent(items: TimelineItem[]) {
-    const container = document.getElementById('recorrido');
-    if (!container) return;
-    if (!items.length) { container.innerHTML = ''; return; }
-    container.innerHTML = `
-      <div class="current-block mb-10">
-        <p class="current-block-title">${S['timeline.currently']}</p>
-        ${items.map(item => {
-          const cat = CATEGORIES[item.category] || { color: '#5c5766' };
-          return `
-            <button class="current-item" data-id="${item.id}" style="--category-color:${cat.color}">
-              <span class="dot"></span>
-              <span class="role">${item.title}</span>
-              <span class="org">${item.company}</span>
-            </button>`;
-        }).join('')}
-      </div>`;
-    container.querySelectorAll('.current-item').forEach(btn => {
-      btn.addEventListener('click', () => selectBand(Number((btn as HTMLElement).dataset.id), true));
-    });
-  }
-
-  /* ---- Gantt: escala de años + carriles ---- */
-  function renderGantt(items: TimelineItem[], minYear: number, totalMonths: number, monthH: number) {
-    // Cada banda cubre años calendario completos: inicio -> enero, término -> diciembre.
-    // Así los bordes caen exactamente sobre las líneas de año de la grilla.
-    const bands = items.map(item => ({
-      item,
-      s: (parseInt(item.startDate.slice(0, 4)) - minYear) * 12,
-      e: isCurrent(item)
-        ? totalMonths - 1
-        : (parseInt(item.endDate.slice(0, 4)) - minYear) * 12 + 11,
-      lane: 0,
-    })).sort((a, b) => a.s - b.s || b.e - a.e);
-
-    // Asignación de carriles: cada experiencia toma el primer carril libre
-    const laneEnds: number[] = [];
-    bands.forEach(b => {
-      let lane = laneEnds.findIndex(end => end < b.s);
-      if (lane === -1) { laneEnds.push(b.e); lane = laneEnds.length - 1; }
-      else laneEnds[lane] = b.e;
-      b.lane = lane;
-    });
-    const nLanes = Math.max(1, laneEnds.length);
-
-    // Coordenadas: actualidad arriba
-    const posTop = (m: number) => (totalMonths - 1 - m) * monthH;
-    const totalH = totalMonths * monthH;
-    const maxYear = minYear + Math.ceil(totalMonths / 12) - 1;
-
-    // Grilla de años
-    let yearsHTML = '';
-    for (let y = maxYear; y >= minYear; y--) {
-      const top = (maxYear - y) * 12 * monthH;
-      yearsHTML += `<div class="g-year" style="top:${top}px"><span>${y}</span></div>`;
-    }
-
-    let bandsHTML = '';
-    bands.forEach(b => {
-      const cat = CATEGORIES[b.item.category] || { label: b.item.category, color: '#5c5766' };
-      const top = posTop(b.e);
-      const h = (b.e - b.s + 1) * monthH;
-      const cls = h >= 96 ? 'lg' : h >= 44 ? 'md' : 'sm';
-      // Margen vertical simétrico: la banda respira sin perder el centrado en su fila de año
-      const pad = 4;
-      bandsHTML += `
-        <button class="g-band g-${cls}" data-id="${b.item.id}"
-          style="--category-color:${cat.color};top:${top + pad}px;height:${Math.max(h - pad * 2, 10)}px;left:calc(${b.lane} * (100% / ${nLanes}));width:calc(100% / ${nLanes} - 8px);"
-          aria-label="${b.item.title}, ${b.item.company}">
-          <span class="g-band-inner">
-            <span class="g-band-title">${b.item.title}</span>
-            <span class="g-band-org">${b.item.company}</span>
-          </span>
-          <span class="g-band-dates">${formatRange(b.item.startDate, b.item.endDate)}</span>
-        </button>`;
-    });
-
-    const container = document.getElementById('gantt-container');
-    if (!container) return;
-    if (!bands.length) bandsHTML = `<p class="list-empty g-empty">${S['timeline.empty']}</p>`;
-    container.style.height = `${totalH}px`;
-    container.innerHTML = `
-      <div class="g-grid">${yearsHTML}</div>
-      <div class="g-lanes${nLanes >= 7 ? ' g-compact' : ''}" style="--lanes:${nLanes}">${bandsHTML}</div>`;
-
-    container.querySelectorAll('.g-band').forEach(band => {
-      band.addEventListener('click', () => selectBand(Number((band as HTMLElement).dataset.id)));
-    });
-  }
-
-  /* ---- Vista lista: filas con la estética de las bandas ---- */
-  function renderList(items: TimelineItem[]) {
-    const container = document.getElementById('list-container');
-    if (!container) return;
-
-    const ordered = orderItems(items);
-
-    if (!ordered.length) {
-      container.innerHTML = `<p class="list-empty">${S['timeline.empty']}</p>`;
-      return;
-    }
-
-    container.innerHTML = ordered.map(item => {
-      const cat = CATEGORIES[item.category] || { label: item.category, color: '#5c5766', icon: '' };
-      return `
-        <button class="l-item" data-id="${item.id}" style="--category-color:${cat.color}">
-          <span class="l-dates">${formatRange(item.startDate, item.endDate)}</span>
-          <span class="l-body">
-            <span class="l-title">${item.title}</span>
-            <span class="l-org">${item.company} • ${item.location}</span>
-          </span>
-          <span class="timeline-category l-cat">${cat.icon}${cat.label}</span>
-          ${svgIcon('chevronRight', 'l-arrow')}
-        </button>`;
-    }).join('');
-
-    container.querySelectorAll('.l-item').forEach(row => {
-      row.addEventListener('click', () => selectBand(Number((row as HTMLElement).dataset.id)));
-    });
-  }
-
-  let currentView = 'list';
-  const activeFilters = new Set(Object.keys(CATEGORIES));
-
-  function renderTimeline() {
-    const filtered = allItems.filter(i => activeFilters.has(i.category));
-    closePanel();
-
-    renderCurrent(orderItems(filtered).filter(isCurrent));
-
-    if (currentView === 'gantt') {
-      // Escala fija: siempre desde el año más antiguo hasta el año actual completo
-      const minYear = Math.min(...allItems.map(i => parseInt(i.startDate.slice(0, 4))));
-      const now = new Date();
-      const totalMonths = (now.getFullYear() - minYear + 1) * 12;
-      const monthH = window.innerWidth < 768 ? 8 : 11;
-      renderGantt(filtered, minYear, totalMonths, monthH);
-    } else {
-      renderList(filtered);
-    }
-  }
-
-  function setView(view: string) {
-    if (view === currentView) return;
-    currentView = view;
-    document.querySelectorAll('.view-btn').forEach(btn => {
-      const active = (btn as HTMLElement).dataset.view === view;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-    document.getElementById('gantt-scroll')!.hidden = view !== 'gantt';
-    document.getElementById('list-container')!.hidden = view !== 'list';
-    renderTimeline();
-  }
-
-  document.querySelectorAll('.view-btn').forEach(btn => {
-    btn.addEventListener('click', () => setView((btn as HTMLElement).dataset.view!));
-  });
-
-  function updateActiveFilter() {
-    document.querySelectorAll('.pillar-card').forEach(card => {
-      const isActive = activeFilters.has((card as HTMLElement).dataset.filter!);
-      card.classList.toggle('selected', isActive);
-      card.setAttribute('aria-pressed', String(isActive));
-    });
-  }
-
-  // Pillar cards actúan como filtros multi-selección
-  document.querySelectorAll('.pillar-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const filter = (card as HTMLElement).dataset.filter!;
-      if (activeFilters.has(filter)) activeFilters.delete(filter);
-      else activeFilters.add(filter);
-      renderTimeline();
-      updateActiveFilter();
+    updateView();
+  }));
+  timeline.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      const enabled = button.classList.toggle('selected');
+      button.setAttribute('aria-pressed', String(enabled));
+      timeline.querySelectorAll<HTMLElement>(`[data-category="${button.dataset.filter}"]`).forEach(el => el.hidden = !enabled);
+      visible = entries.filter(item => !item.hidden);
+      updateView();
     });
   });
 
-  // Init
-  fetch(lang === 'en' ? '/data/timeline.en.json' : '/data/timeline.json')
-    .then(r => r.json())
-    .then(data => {
-      allItems = data.timeline || [];
-      renderTimeline();
-      updateActiveFilter();
-
-      // Deep-link desde home: /trayectoria#exp-<id>
-      const match = location.hash.match(/^#exp-(\d+)$/);
-      if (match) setTimeout(() => selectBand(Number(match[1]), true), 300);
-    });
+  const openHash = () => openEntry(visible.findIndex(item => `#${item.id}` === location.hash));
+  window.addEventListener('hashchange', openHash);
+  // Let native fragment navigation finish before the dialog takes focus.
+  if (location.hash.startsWith('#exp-')) window.addEventListener('load', () => requestAnimationFrame(openHash));
 </script>

@@ -1,13 +1,10 @@
-# Documents Folder
+# Frani B. | Documents
 
-This folder contains downloadable documents for the website.
+The experience page links to the PDF for the selected language:
 
-## Required Files
+- [Español](./cv-francisca-medina-concha-es.pdf)
+- [English](./cv-francisca-medina-concha-en.pdf)
 
-- **cv-francisca-medina-concha.pdf**: Your CV/Resume file in PDF format. This file is linked from the "Descargar CV (PDF)" button on the `trayectoria.html` page.
+## Research
 
-## Instructions
-
-1. Place your CV file here with the exact name: `cv-francisca-medina-concha.pdf`
-2. Make sure the file is in PDF format
-3. Keep the file size reasonable (ideally under 2MB) for faster downloads
+- [Bajón de Corpus](./bajon-de-corpus.pdf): Spanish manuscript with an English abstract (2026).

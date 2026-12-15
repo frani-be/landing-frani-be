@@ -1,20 +1,38 @@
-# frani.be
+# Frani B. | frani.be
 
-> Portafolio de Francisca Beatriz Medina Concha (Frani Medina), diseñadora UX
-> estratégica y front-end engineer radicada en Chile. Diseña y programa productos
-> digitales: diseño UX, desarrollo front-end y estrategia en una sola persona.
-> También da charlas tech, clases particulares y participa en comunidades STEAM.
-> Sitio bilingüe: español (default) e inglés bajo /en/.
+> Portafolio bilingüe de Frani B., diseñadora UX estratégica, desarrolladora front-end y docente en Santiago de Chile. Frani trabaja en diseño y desarrollo web, enseña programación creativa y participa en comunidades STEAM.
 
-## Secciones (English versions under https://frani.be/en/)
+## Proyectos y fuentes
 
-- [Inicio](https://frani.be/): presentación, servicios y experiencia reciente
-- [Trayectoria](https://frani.be/trayectoria): línea de tiempo de experiencia profesional, formación, docencia y voluntariados
-- [Servicios](https://frani.be/servicios): desarrollo web, estrategia UX y clases particulares
-  - [Desarrollo web](https://frani.be/servicios/desarrollo-web): sitios completos, rápidos y autogestionables
-  - [Estrategia UX](https://frani.be/servicios/estrategia-ux): research, prototipos y tests de usabilidad
-  - [Clases particulares](https://frani.be/servicios/clases-particulares): clases 1 a 1 de diseño, UX y front-end
-- [Charlas](https://frani.be/charlas): videos de presentaciones sobre tecnología y diseño
+- [Proyectos](https://frani.be/proyectos/): casos de estudio de diseño UX, desarrollo front-end e investigación.
+- [Mapa de Justicia Educacional](https://frani.be/proyectos/mapa-de-justicia-educacional/): caso de visualización de datos, con ejemplos del panel interactivo en escritorio y móvil. Tecnologías: SvelteKit, Tailwind CSS y SVG.
+- [Metodología del mapa](https://www.mapadejusticiaeducacional.cl/metodologia/): 53 indicadores de acceso, recursos, procesos y resultados educativos en Chile, a partir de 33 fuentes oficiales. El mapa cubre 8.339 establecimientos, principalmente de educación básica y media regular.
+- [Créditos oficiales](https://www.mapadejusticiaeducacional.cl/quienes-participan/): iniciativa del Centro de Justicia Educacional UC. El diseño de contenido, el sistema visual y el desarrollo del sitio corresponden a Dataista SpA.
+- [diseñIA](https://frani.be/proyectos/disenia/): caso de diseño web y docencia. La guía reúne las 16 clases, tres unidades y 22 herramientas del curso de IA generativa que dicta Frani B. en la Escuela de Diseño UC. Tecnologías del sitio: Astro, CSS Grid y JavaScript con Canvas.
+- [Programa de diseñIA](https://disenia.frani.be/): Inteligencia artificial generativa como motor para diseñar, segundo semestre de 2026. Incluye cronograma, evaluaciones y criterios de uso ético de la IA.
+- [Bajón de Corpus](https://frani.be/proyectos/bajon-de-corpus/): investigación de Renata Rivera, Margarita De Pol y Frani B. sobre el cambio semántico de «bajón». El estudio combina diccionarios, el CREA y una muestra de r/argentina. Herramientas: Python, SQLite y LancsBox X.
+- [‘Qué bajón, ¿hagamos un paper?’: Cambio semántico de bajón](https://frani.be/documents/bajon-de-corpus.pdf): manuscrito en español (2026). La tabla 6 distingue 168 usos emocionales, 12 de comida, 8 de hambre y 8 de otros tipos entre los 196 casos analizados en r/argentina.
+
+## Perfil y servicios
+
+- [Inicio](https://frani.be/): presentación, proyectos destacados y experiencia reciente.
+- [Trayectoria](https://frani.be/trayectoria/): experiencia profesional, formación, docencia, comunidades y CV.
+- [Servicios](https://frani.be/servicios/): servicios disponibles y proceso de trabajo.
+- [Desarrollo web](https://frani.be/servicios/desarrollo-web/): sitios a medida, accesibilidad, SEO técnico y rendimiento.
+- [Estrategia UX](https://frani.be/servicios/estrategia-ux/): investigación, prototipos y pruebas de usabilidad.
+- [Clases particulares](https://frani.be/servicios/clases-particulares/): sesiones de diseño, UX y front-end.
+- [Charlas](https://frani.be/charlas/): JavaScript, arte algorítmico y p5.js en JSConf Budapest y JSNation.
+
+## English
+
+- [Frani B.](https://frani.be/en/): strategic UX designer, front-end developer and educator in Santiago, Chile.
+- [Projects](https://frani.be/en/proyectos/): design, development and research case studies.
+- [Educational Justice Map](https://frani.be/en/proyectos/mapa-de-justicia-educacional/): case study of the Chilean education data platform designed and developed by Dataista SpA for CJE UC.
+- [diseñIA](https://frani.be/en/proyectos/disenia/): interactive guide to the generative AI course Frani B. teaches at the UC School of Design, with a schedule, assessments and a directory of 22 tools.
+- [Bajón de Corpus](https://frani.be/en/proyectos/bajon-de-corpus/): a study by Renata Rivera, Margarita De Pol and Frani B. of how the Spanish word bajón came to describe a low mood, hunger and food. Includes figures and the Spanish manuscript.
+- [Experience and CV](https://frani.be/en/trayectoria/): professional work, education, teaching and volunteering.
+- [Services](https://frani.be/en/servicios/): web development, UX strategy and private lessons.
+- [Talks](https://frani.be/en/charlas/): creative coding talks and recordings.
 
 ## Contacto
 

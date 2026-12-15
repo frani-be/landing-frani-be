@@ -1,0 +1,47 @@
+---
+import laptop from '../assets/proyectos-hero.webp';
+import PageHero from '../components/PageHero.astro';
+import ProjectList from '../components/ProjectList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { projects } from '../utils/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = {
+  es: {
+    title: 'Proyectos de UX, desarrollo e investigación',
+    description: 'Explora el Mapa de Justicia Educacional, la guía del curso diseñIA y Bajón de Corpus, un estudio sobre el cambio semántico de «bajón» en español.',
+    keywords: ['proyectos de diseño UX', 'visualización de datos', 'desarrollo front-end', 'dashboards interactivos', 'IA generativa y diseño', 'lingüística de corpus'],
+    text: '¿Cuántos estudiantes hay por sala? ¿Qué hay que entregar en la clase 7? ¿Se puede comer un bajón? Cada proyecto parte con una pregunta distinta.',
+    alt: 'Laptop con código y estrellas de colores',
+    heading: 'Casos de estudio',
+  },
+  en: {
+    title: 'UX, Front-End Development and Research Projects',
+    description: 'Explore Mapa de Justicia Educacional, the diseñIA course guide and Bajón de Corpus, a study of how the Spanish word bajón took on new meanings.',
+    keywords: ['UX case studies', 'data visualization', 'front-end development', 'interactive dashboards', 'generative AI in design', 'corpus linguistics'],
+    text: 'How many students share a classroom? What’s due in class 7? Can you eat a bajón? Each project starts with a different question.',
+    alt: 'Laptop with code and colorful stars',
+    heading: 'Case studies',
+  },
+}[lang];
+const collection = {
+  '@type': 'ItemList',
+  name: copy.heading,
+  itemListElement: projects(lang).map((project, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: project.title,
+    url: new URL(localePath(`/proyectos/${project.id}`, lang), Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.description} keywords={copy.keywords} entity={collection}>
+  <PageHero lang={lang} section={t(lang, 'nav.projects')} title={t(lang, 'nav.projects')} text={copy.text} image={laptop} alt={copy.alt} accent="gold" />
+  <section class="container-wide section-block-sm" data-location="projects">
+    <h2 class="sr-only">{copy.heading}</h2>
+    <ProjectList lang={lang} />
+  </section>
+</BaseLayout>

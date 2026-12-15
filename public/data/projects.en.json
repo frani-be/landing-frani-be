@@ -1,0 +1,197 @@
+{
+  "projects": [
+    {
+      "id": "mapa-de-justicia-educacional",
+      "featured": true,
+      "title": "Mapa de Justicia Educacional",
+      "category": "Data visualization",
+      "type": "Interactive platform",
+      "date": "2026",
+      "client": "Centro de Justicia Educacional UC",
+      "credits": "Dataista SpA",
+      "role": "Design and development",
+      "service": "desarrollo-web",
+      "serviceLabel": "Web development",
+      "description": "The Educational Justice Map explores inequality in Chile’s schools through 53 indicators of access, resources, educational processes and outcomes.",
+      "fullDescription": "How many students share a classroom in Chile? In 2024, the national average in urban areas was 28. Break down the data by school type and the answer changes.",
+      "challenge": "The challenge was to make that difference visible to someone who has never opened a dataset, while letting education teams investigate their own area. The homepage offers two paths: follow an illustrated story or go straight to an indicator.",
+      "scope": "Map coverage",
+      "methodology": "The Center for Educational Justice (CJE) brought together 33 official data sources. The dashboard shows figures for Chile, its regions, municipalities and local public education services (SLEP). Check the notes before comparing indicators: coverage focuses on mainstream primary and secondary education, and not all sources have data for 2024.",
+      "stats": [
+        { "value": "53", "label": "indicators" },
+        { "value": "4", "label": "dimensions" },
+        { "value": "8,339", "label": "schools" }
+      ],
+      "links": { "demo": "https://www.mapadejusticiaeducacional.cl/" },
+      "image": "portada",
+      "alt": "Mapa de Justicia Educacional homepage with a choice between exploring the data and following the illustrated story",
+      "screens": [
+        {
+          "image": "modelo",
+          "title": "Four petals to find your way",
+          "text": "The symbol of the map doubles as a navigation tool. Each petal represents a dimension. Opening Access, for example, reveals coverage, educational pathways and provision, alongside an explanation of what fair access means.",
+          "alt": "Four-petal diagram with the access dimension expanded to show its three subdimensions"
+        },
+        {
+          "image": "acceso",
+          "title": "One dot per municipality",
+          "text": "Where are high-performing schools concentrated? Instead of showing only an average, this chart places each municipality on a scale from 0 to 100%. Separate rows show primary and secondary education. A national marker provides context without hiding the extremes.",
+          "alt": "Dot plot showing the proportion of high-performing primary and secondary schools in each municipality"
+        },
+        {
+          "image": "panel",
+          "title": "What the average hides",
+          "text": "On the class size dashboard, selecting school type turns the average of 28 into a reference line. The bars show 26 students per class in public schools, 31 in subsidized private schools and 23 in fee-paying private schools. The year and Ministry of Education source remain visible.",
+          "alt": "Urban class size dashboard in Chile with three horizontal bars by school type and a national average of 28 students"
+        },
+        {
+          "image": "movil",
+          "mobile": true,
+          "title": "The same question on a phone",
+          "text": "On a narrow screen, the sidebar becomes a dropdown. Filters for territory, breakdown and year sit above the chart. The explanation moves below it, leaving the full screen width for comparing bars.",
+          "alt": "Mobile view of class size with stacked filters and a horizontal bar chart"
+        }
+      ],
+      "stack": [
+        { "name": "SvelteKit", "use": "A dedicated page and route for each indicator, so people can share a link without going through the homepage." },
+        { "name": "Tailwind CSS", "use": "Responsive styling for the desktop dashboard and the single-column controls on mobile." },
+        { "name": "SVG", "use": "Vector charts, labels and illustrations that scale to the available space." }
+      ],
+      "sources": [
+        { "title": "Methodology and coverage", "href": "https://www.mapadejusticiaeducacional.cl/metodologia/" },
+        { "title": "Project team", "href": "https://www.mapadejusticiaeducacional.cl/quienes-participan/" },
+        { "title": "Class size indicator", "href": "https://www.mapadejusticiaeducacional.cl/dashboard/est_curso_rbd_urb/" }
+      ]
+    },
+    {
+      "id": "disenia",
+      "featured": true,
+      "title": "diseñIA",
+      "category": "Web design & teaching",
+      "type": "Course guide",
+      "date": "2026",
+      "course": "Inteligencia artificial generativa como motor para diseñar",
+      "client": "UC School of Design",
+      "credits": "Frani B.",
+      "role": "Instructor",
+      "service": "clases-particulares",
+      "serviceLabel": "Private lessons",
+      "description": "The guide to the generative AI course I teach at the UC School of Design, with the class schedule, assignments and tools we use throughout the semester.",
+      "fullDescription": "“What’s due in class 7, and how much is it worth?”",
+      "challenge": "On the first day of class, I want students to see how the semester fits together. The night before a deadline, they need a specific answer. That’s why the schedule and assessments share a section, one click away from the desktop menu.",
+      "scope": "Second semester of 2026",
+      "methodology": "In “Generative AI as a Driver for Design,” we start by creating a fictional brand identity and finish by building a platform for a nonprofit. With every submission, I ask students to document their prompts, tools and iterations. That gives us a way to look back at what the model suggested and what each student decided.",
+      "stats": [
+        { "value": "16", "label": "classes" },
+        { "value": "3", "label": "units" },
+        { "value": "22", "label": "tools" }
+      ],
+      "links": { "demo": "https://disenia.frani.be/" },
+      "coverPattern": "network",
+      "image": "portada",
+      "alt": "diseñIA homepage showing the course title, class times and semester dates over a network of dots",
+      "screens": [
+        {
+          "image": "cronograma",
+          "title": "Finding class 7",
+          "text": "Students can scan the schedule by class number, date or topic. Blue bands separate the units, so they can also look up a stage of the course. The row for Tuesday, September 29 marks the end of the first unit: creative production.",
+          "alt": "diseñIA schedule with class 7 highlighted on September 29 at the end of the creative production unit"
+        },
+        {
+          "image": "entregas",
+          "title": "A fictional brand, 35% of the grade",
+          "text": "The first card answers the question: students need to create a brand identity for a fictional company by class 7. The weight is at the top and the due date at the bottom. The process documentation gets its own space because it applies to every assignment.",
+          "alt": "Assessment cards showing grade weights and deadlines for the projects, essay and participation alongside the documentation requirements"
+        },
+        {
+          "image": "herramientas",
+          "title": "Choosing a tool",
+          "text": "For image experiments, students can compare Ideogram, Flux and Adobe Firefly. Each tool has an icon, a category and a direct link. Students can complete the exercises using the free options.",
+          "alt": "Course directory with links to tools for working with text, images, video, audio and design"
+        },
+        {
+          "image": "movil",
+          "mobile": true,
+          "title": "One objective at a time",
+          "text": "On a phone, the six learning objectives fit into an accordion. Tapping “Design and publish interfaces with AI” reveals the steps from user research to publishing a website, with the other objectives still in view.",
+          "alt": "Mobile view of six learning objectives with the one on designing and publishing interfaces expanded"
+        }
+      ],
+      "stack": [
+        { "name": "Astro", "use": "The syllabus, dates and links arrive in a single HTML page. Each section has a direct link I can share with the class." },
+        { "name": "CSS Grid", "use": "Assessment cards and the tool directory switch from multiple columns on desktop to a single column on phones." },
+        { "name": "JavaScript", "use": "Powers the learning objectives accordion and draws the animated network of dots on the homepage using the Canvas API." }
+      ],
+      "sources": [
+        { "title": "Schedule and assignments", "href": "https://disenia.frani.be/#cronograma" },
+        { "title": "Course tools", "href": "https://disenia.frani.be/#herramientas" },
+        { "title": "Ethical use of AI", "href": "https://disenia.frani.be/#uso-etico-ia" }
+      ]
+    },
+    {
+      "id": "bajon-de-corpus",
+      "featured": true,
+      "title": "Bajón de Corpus",
+      "category": "Linguistics and data visualization",
+      "type": "Historical linguistics research",
+      "date": "2026",
+      "client": "Pontificia Universidad Católica de Chile",
+      "role": "Authors",
+      "paper": {
+        "title": "‘Qué bajón, ¿hagamos un paper?’: Cambio semántico de bajón",
+        "authors": ["Renata Rivera", "Margarita De Pol", "Frani B."],
+        "keywords": ["semantic change", "conceptual metaphors", "metonymy", "bajón", "corpus analysis"],
+        "language": "es",
+        "pdf": "/documents/bajon-de-corpus.pdf"
+      },
+      "description": "How can bajón mean both feeling low and a bite to eat? Renata Rivera, Margarita De Pol and I traced the Spanish word from an 1895 dictionary to Reddit.",
+      "fullDescription": "“I’ve got a photo of the bajón on my phone.” What was in that photo?",
+      "challenge": "A few words earlier in the same 2013 comment, we found a clue: sliced salami, snacks and cookies. We started out thinking the metaphor of feeling “down” would explain most uses of bajón. But how did the word get from a low mood to the food on the table?",
+      "scope": "Bajón on r/argentina",
+      "stats": [
+        { "value": "209", "label": "occurrences" },
+        { "value": "196", "label": "analyzed" },
+        { "value": "168", "label": "about mood" }
+      ],
+      "image": "portada",
+      "alt": "Bajón de Corpus cover with the question “Qué bajón, ¿hagamos un paper?” and the ivory B monogram on burgundy",
+      "screens": [
+        {
+          "image": "corpus",
+          "title": "What’s going down?",
+          "text": "In 1895, Zerolo’s dictionary already defined bajón as a decrease. In the Corpus de Referencia del Español Actual (CREA), a newspaper reports a drop in temperature. On Reddit, someone says starting university “fue un bajón” (was a downer). This time it’s their mood that drops.",
+          "alt": "Two uses of bajón: falling temperatures in Clarín in 1979 and feeling low on starting university in a 2013 post on r/argentina"
+        },
+        {
+          "image": "sentidos",
+          "title": "One mark for each use",
+          "text": "We excluded 13 of the 209 occurrences on r/argentina. Eleven lacked context, one was a link and one came from a speaker from Spain. In 168 of the 196 cases we analyzed, bajón expressed sadness, discouragement or disappointment. That’s 85.71% of this sample.",
+          "alt": "Chart of 196 uses of bajón on r/argentina: 168 referring to emotions, 12 to food, 8 to hunger and 8 to other meanings"
+        },
+        {
+          "image": "metonimia",
+          "title": "From hunger to food",
+          "text": "Someone recommends a wafer “para quitar el bajón” (to take the edge off the hunger). Here, bajón is the hunger. In the photo on the phone, it’s the food. We suggest that the word for the problem came to stand for its solution, too. Linguists call this relationship metonymy.",
+          "alt": "Cutlery and a sandwich illustrate the difference between satisfying a bajón and taking a photo of one"
+        },
+        {
+          "image": "identidad",
+          "title": "A visual identity for the study",
+          "text": "The B monogram ties the cover and figures together. The style guide pairs burgundy and ivory with two typefaces: Cormorant Garamond for headings and Inter for data. The chart uses shapes and labels so readers can tell the meanings apart without relying on color.",
+          "alt": "The B monogram and Bajón wordmark alongside the Cormorant Garamond and Inter typefaces and the study’s color palette"
+        }
+      ],
+      "stack": [
+        { "name": "Python", "use": "We searched Reddit posts and comments for both bajón and bajon, with and without the accent, using the PullPush API. We then anonymized the texts." },
+        { "name": "SQLite", "use": "We organized the texts by community, date and post type. We kept the original emoji, quotation marks and exclamation points to understand each use in context." },
+        { "name": "LancsBox X", "use": "We counted occurrences of bajón among the 40,267 tokens in the r/argentina sample. To work out what each one meant, we went back to the sentences." }
+      ],
+      "methodology": "We used the MIPVU procedure to compare the basic meaning of bajón with its meaning in each sentence. Rivano’s model helped us describe connections such as the one between “down” and “sad.” To explain more recent meanings, we identified specialization, generalization and metonymy alongside metaphor.",
+      "sources": [
+        { "title": "Table 6 (PDF in Spanish)", "href": "/documents/bajon-de-corpus.pdf#page=10" },
+        { "title": "RAE’s CREA corpus", "href": "https://www.rae.es/banco-de-datos/crea" },
+        { "title": "LancsBox X", "href": "https://lancsbox.lancs.ac.uk/" }
+      ]
+    }
+  ]
+}

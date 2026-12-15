@@ -1,0 +1,114 @@
+---
+import { screenshotPreview, type Project } from '../utils/projects';
+
+interface Props { project: Project; priority?: boolean }
+const { project, priority = false } = Astro.props;
+const phone = project.screens.find(s => s.mobile);
+const domain = project.links && new URL(project.links.demo).hostname.replace(/^www\./, '');
+const network = project.coverPattern === 'network';
+const sizes = domain
+  ? '(max-width: 850px) min(69vw, 540px), min(37vw, 515px)'
+  : '(max-width: 850px) min(75vw, 545px), min(40vw, 560px)';
+const autoSize = priority ? '' : 'auto, ';
+---
+
+<div class:list={['cover', { network, editorial: project.paper }]}>
+  {domain && <svg viewBox="0 0 640 440" preserveAspectRatio="none" aria-hidden="true" class="pattern" fill="none" stroke="currentColor">
+    {network ? (
+      <g>
+        <path d="M-10 7 35 61 86 21 148 78 208 8 286 33 379 -12M-8 138 35 61 79 142 86 21 13 -22M485 -14 567 52 627 21 651 86 567 52 521 134 606 178 658 115M627 21l-21 157 42 83M-9 288 31 365 8 419 99 402 148 450M31 365l68 37 87-48 115 73 73-71M321 456l94-49 83 40 58-88 63 40 29-67M556 359l82-100" />
+        <g fill="currentColor" stroke="none">
+          {[[35,61],[86,21],[208,8],[286,33],[567,52],[627,21],[606,178],[31,365],[8,419],[99,402],[301,427],[415,407],[619,399]].map(([cx, cy]) => (
+            <circle cx={cx} cy={cy} r="3.5" />
+          ))}
+        </g>
+      </g>
+    ) : Array.from({ length: 9 }, (_, n) => (
+      <path transform={`translate(${n * 10},${n * 9})`} d="M-170 258C60 193 -136 7 106 6S245-87 302-110M112 492C196 332 484 501 492 314S697 206 754 42" />
+    ))}
+  </svg>}
+  <div class="screens">
+    <div class={domain ? 'browser' : 'sheet'}>
+      {domain && <div class="chrome" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <span data-domain={domain}></span>
+      </div>}
+      <img
+        {...screenshotPreview(project.id, project.image)}
+        sizes={autoSize + sizes}
+        alt={project.alt} loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'} decoding="async"
+      />
+    </div>
+    {phone && <div class="phone">
+      <img
+        {...screenshotPreview(project.id, phone.image, true)}
+        sizes={`${autoSize}(max-width: 850px) 17.5vw, min(9.5vw, 132px)`}
+        alt={phone.alt} loading={priority ? 'eager' : 'lazy'} decoding="async"
+      />
+    </div>}
+  </div>
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    display: grid;
+    align-items: center;
+    background: linear-gradient(125deg, #c3eadf, #a2d6c9);
+    container-type: inline-size;
+    color: #1b3736;
+  }
+  .pattern { position: absolute; width: 100%; height: 100%; inset: 0; color: #539e89; opacity: .51; z-index: -1; }
+  .network { background: linear-gradient(125deg, #c8b2ff, #c9e6ff); }
+  .network .pattern { color: var(--color-custom-purple-dark); opacity: .42; }
+  .network .phone { outline: .3cqw solid var(--lilac); }
+  .editorial { background: linear-gradient(125deg, #f0e4d7, #ceb6a2); }
+  .editorial .screens { display: grid; place-items: center; }
+  .sheet { position: relative; width: 84%; transform: rotate(-3deg); }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #8b2342;
+    transform: rotate(6deg);
+  }
+  .screens { position: relative; aspect-ratio: 1.5; width: 100%; transition: transform .5s cubic-bezier(.22,.7,.23,1); }
+  :global(a:hover) .screens, :global(.project-card:hover) .screens { transform: scale(1.035); }
+  .browser, .phone {
+    position: absolute;
+    overflow: hidden;
+    border: max(1px, .25cqw) solid #302938;
+    background: #fbfaf7;
+    box-shadow: 0 2cqw 3.5cqw #234c452e;
+  }
+  .browser { width: 77%; left: 8.4%; top: 10%; border-radius: 1.7cqw; }
+  .chrome {
+    height: 4.35cqw;
+    display: flex;
+    align-items: center;
+    gap: .67cqw;
+    padding-inline: 1.6cqw;
+    border-bottom: 1px solid #302938;
+    background: #fff;
+    position: relative;
+  }
+  i { width: 1.1cqw; height: 1.1cqw; border: 1px solid; border-radius: 50%; background: #f98c79; }
+  i:nth-child(2) { background: #ffce67; }
+  i:nth-child(3) { background: #a2d6c9; }
+  .chrome span { position: absolute; left: 50%; transform: translateX(-50%); font: 500 1.36cqw var(--font-mono); }
+  .chrome span::before { content: attr(data-domain); }
+  .phone {
+    width: 19.8%;
+    bottom: 5.7%;
+    right: 6.6%;
+    border-width: max(2px, .7cqw);
+    border-radius: 2.9cqw;
+    box-shadow: 0 1.3cqw 2.5cqw #234c4545;
+  }
+  img { width: 100%; height: auto; }
+</style>

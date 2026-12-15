@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import EmbroideryPattern from './EmbroideryPattern.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  section: string;
+  title: string;
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+  accent?: 'lilac' | 'mint' | 'gold' | 'coral';
+}
+const { lang, section, title, text, image, alt, accent = 'lilac' } = Astro.props;
+---
+
+<header class="page-hero" data-location="page_header">
+  <div class="container-wide">
+    <div>
+      <nav class="mono-path" aria-label={t(lang, 'breadcrumb')}>
+        <a href={localePath('/', lang)}>{t(lang, 'nav.index')}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{section}</span>
+      </nav>
+      <h1>{title}</h1>
+      <p>{text}</p>
+      {Astro.slots.has('default') && <div class="actions"><slot /></div>}
+    </div>
+    <div class="art" style={`--art-color: var(--${accent})`}>
+      <EmbroideryPattern cells={4} class="absolute top-1/4 right-0 rotate-12" />
+      <Image src={image} alt={alt} width={420} widths={[260, 420, 680]} sizes="(max-width: 740px) 200px, 335px" loading="eager" fetchpriority="high" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .page-hero {
+    overflow: clip;
+    border-bottom: 1px solid var(--color-border-soft);
+    background: linear-gradient(110deg, var(--color-page) 48%, var(--color-surface-muted));
+  }
+  .container-wide {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 3.5%;
+    padding-block: clamp(2.5rem, 5vw, 4.6rem);
+  }
+  h1 { font-size: clamp(3.25rem, 5.6vw, 5.25rem); letter-spacing: -.05em; line-height: 1.04; margin-block: .35em .25em; }
+  p { font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 36rem; color: var(--color-custom-dark-gray); }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+  .art { position: relative; isolation: isolate; }
+  .art::before {
+    content: "";
+    position: absolute;
+    inset: 6% 1% 5%;
+    z-index: -1;
+    border-radius: 50% 46% 40% 60% / 66% 44% 56% 34%;
+    background: color-mix(in srgb, var(--art-color) 55%, var(--color-page));
+    transform: rotate(-6deg);
+  }
+  :global(.dark) .art::before { background: color-mix(in srgb, var(--art-color) 22%, var(--color-page)); }
+  img { width: 100%; height: clamp(14rem, 23vw, 20rem); object-fit: contain; position: relative; }
+  @media (max-width: 740px) {
+    .container-wide { grid-template-columns: 1fr; gap: 1.65rem; }
+    h1 { font-size: clamp(2.55rem, 10vw, 3.8rem); }
+    .art { width: min(66%, 15rem); justify-self: center; }
+    img { height: 10.2rem; }
+  }
+</style>

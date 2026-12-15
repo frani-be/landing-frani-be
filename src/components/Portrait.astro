@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/frani-sticker.webp';
+import EmbroideryPattern from './EmbroideryPattern.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<figure class="portrait">
+  <div class="wash"></div>
+  <EmbroideryPattern class="stitches" cells={4} />
+  <Image
+    src={portrait}
+    alt={lang === 'es' ? 'Frani programando con su laptop y una taza de té' : 'Frani coding on her laptop with a cup of tea'}
+    width={640} widths={[320, 440, 640, 880, 1080]}
+    sizes="(max-width: 520px) 74vw, (max-width: 820px) 365px, (max-width: 1400px) 34vw, 480px"
+    loading="eager" fetchpriority="high" decoding="async" format="webp" quality={85}
+  />
+  <svg class="sketch" viewBox="0 0 550 500" aria-hidden="true" stroke="var(--doodle)" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g class="stars">
+      <path d="M64 60C67 84 75 93 96 97 73 102 67 111 62 134 58 110 54 104 31 98 51 93 59 84 64 60Z" fill="var(--gold)"/>
+      <path d="M104 36Q106 54 121 55 106 58 103 75 102 58 87 56 102 52 104 36Z" fill="var(--lilac)" stroke-width="2.4"/>
+    </g>
+    <path d="M337 33q8-13 11-25m5 40 24-15m-13 34 20-1" stroke="var(--color-accent-text)" stroke-width="4.5"/>
+    <g transform="rotate(10 469 140)" stroke-width="3.1">
+      <rect x="422" y="107" width="101" height="73" rx="16" fill="var(--doodle)" />
+      <rect x="418" y="102" width="101" height="73" rx="16" fill="var(--mint)" />
+      <path d="m446 128-12 11 12 10m45-21 12 11-12 10m-17-29-12 39" stroke-width="5.2"/>
+    </g>
+    <path d="M488 188c-27 45 32 57 36 20 2-23-44-4-33 27 12 33 78 10 67 75" stroke="var(--color-custom-black)" stroke-width="2.1" stroke-dasharray="5 7"/>
+    <path d="M520 373c4 22 7 27 30 32-22 4-27 13-30 32-5-23-9-28-30-32 22-4 26-13 30-32Z" fill="var(--coral)" />
+  </svg>
+  <figcaption aria-hidden="true">
+    {lang === 'es' ? 'siempre con té' : 'always with tea'}
+    <svg viewBox="0 0 88 62" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.6">
+      <path d="M4 58c38-1 57-13 43-29-13-15-23 6-3 7 12 0 25-10 33-31M64 11l14-8 3 15"/>
+    </svg>
+  </figcaption>
+</figure>
+
+<style>
+  .portrait {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 1.1;
+    margin-inline: auto;
+    font-size: min(1.85vw, 1.65rem);
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: -9% -16% -3% 0;
+    color: var(--color-border-hover);
+    background: var(--dots);
+    opacity: .65;
+    mask-image: radial-gradient(ellipse, #000 40%, transparent 73%);
+  }
+  .wash {
+    position: absolute;
+    inset: 7% 0 4% 1%;
+    border-radius: 57% 43% 45% 55% / 55% 48% 52% 45%;
+    transform: rotate(-11deg);
+    background: var(--violet-wash);
+  }
+  .portrait :global(.stitches) {
+    position: absolute;
+    bottom: 4%;
+    right: 4%;
+    transform: rotate(8deg);
+    opacity: .66;
+  }
+  img {
+    position: absolute;
+    width: 85%;
+    left: 9%;
+    top: 0;
+    filter: drop-shadow(0 9px 4px #321b601a);
+  }
+  .sketch { position: absolute; inset: 0; width: 100%; overflow: visible; }
+  .stars { animation: gleam 5s ease-in-out infinite; transform-origin: 60px 90px; }
+  @keyframes gleam {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: translateY(-4px) rotate(3deg); }
+  }
+  figcaption {
+    position: absolute;
+    bottom: -1.7%;
+    left: -10%;
+    font: 600 1em/1 var(--font-hand);
+    transform: rotate(-8deg);
+  }
+  figcaption svg { width: 2.8em; position: absolute; left: 96%; bottom: 53%; transform: rotate(-12deg); }
+  @media (min-width: 821px) and (max-width: 920px) {
+    figcaption { left: -3%; bottom: -5%; }
+    figcaption svg { transform: rotate(-30deg); left: 77%; bottom: 88%; }
+  }
+  @media (max-width: 820px) {
+    .portrait { width: min(96%, 27rem); font-size: min(5.3vw, 1.5rem); }
+    figcaption { left: 1%; bottom: -5%; }
+    figcaption svg { transform: rotate(-39deg); left: 64%; bottom: 96%; width: 2.3em; }
+    .portrait :global(.stitches) { width: 12%; }
+  }
+</style>

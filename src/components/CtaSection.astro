@@ -1,5 +1,6 @@
 ---
 import { t, type Lang } from '../i18n/ui';
+import { calendarUrl } from '../utils/paths';
 
 interface Props {
   title?: string;
@@ -17,14 +18,14 @@ const {
   title = lang === 'en' ? "Let's talk about your next project" : 'Hablemos de tu próximo proyecto',
   subtitle,
   primaryLabel = t(lang, 'contact.call'),
-  primaryHref = 'https://calendar.app.google/NjSZEbvWrLfj56wy6',
+  primaryHref = calendarUrl,
   secondaryLabel,
   secondaryHref,
   bg = 'bg-surface',
 } = Astro.props;
 ---
 
-<section class:list={['section-block-sm', bg]}>
+<section class:list={['section-block-sm', bg]} data-location="service_cta">
   <div class="container-narrow text-center">
     <h2 class="text-3xl md:text-4xl text-custom-black mb-4" data-reveal>{title}</h2>
     {subtitle && (
@@ -35,11 +36,15 @@ const {
         href={primaryHref}
         target={primaryHref.startsWith('http') ? '_blank' : undefined}
         rel={primaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+        data-event={primaryHref === calendarUrl ? 'book_call' : 'services_index'}
         class="btn btn-primary"
       >{primaryLabel}</a>
       {secondaryLabel && secondaryHref && (
         <a
           href={secondaryHref}
+          target={secondaryHref.startsWith('http') ? '_blank' : undefined}
+          rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+          data-event={secondaryHref === calendarUrl ? 'book_call' : undefined}
           class="btn btn-secondary"
         >{secondaryLabel}</a>
       )}

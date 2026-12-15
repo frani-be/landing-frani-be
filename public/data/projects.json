@@ -1,0 +1,197 @@
+{
+  "projects": [
+    {
+      "id": "mapa-de-justicia-educacional",
+      "featured": true,
+      "title": "Mapa de Justicia Educacional",
+      "category": "Visualización de datos",
+      "type": "Plataforma interactiva",
+      "date": "2026",
+      "client": "Centro de Justicia Educacional UC",
+      "credits": "Dataista SpA",
+      "role": "Diseño y desarrollo",
+      "service": "desarrollo-web",
+      "serviceLabel": "Desarrollo web",
+      "description": "Una plataforma para explorar las desigualdades del sistema escolar chileno a través de 53 indicadores de acceso, recursos, procesos y resultados.",
+      "fullDescription": "¿Cuántos estudiantes hay en una sala de clases en Chile? En 2024, el promedio nacional en zonas urbanas fue de 28. Al separar los datos por tipo de establecimiento, la respuesta cambia.",
+      "challenge": "El desafío era que una persona pudiera descubrir esa diferencia sin saber leer una base de datos, y que un equipo de educación pudiera investigar su propio territorio. La portada ofrece dos caminos: recorrer una historia ilustrada o ir directamente a un indicador.",
+      "scope": "Alcance del mapa",
+      "methodology": "El Centro de Justicia Educacional (CJE) reunió 33 fuentes oficiales. El panel permite explorar cifras del país, de una región, de una comuna o de un Servicio Local de Educación Pública (SLEP). Antes de comparar, conviene revisar la ficha de cada indicador: la cobertura se concentra en educación básica y media regular y no todas las fuentes tienen datos de 2024.",
+      "stats": [
+        { "value": "53", "label": "indicadores" },
+        { "value": "4", "label": "dimensiones" },
+        { "value": "8.339", "label": "establecimientos" }
+      ],
+      "links": { "demo": "https://www.mapadejusticiaeducacional.cl/" },
+      "image": "portada",
+      "alt": "Portada del Mapa de Justicia Educacional, con la opción de explorar los datos o seguir la historia ilustrada",
+      "screens": [
+        {
+          "image": "modelo",
+          "title": "Cuatro pétalos para orientarse",
+          "text": "El símbolo del mapa también sirve para navegar. Cada pétalo representa una dimensión. Al abrir «Acceso», por ejemplo, aparecen cobertura, trayectorias y oferta educativa, junto con una explicación de qué significa un acceso justo.",
+          "alt": "Diagrama de cuatro pétalos con la dimensión Acceso educativo justo desplegada y sus tres subdimensiones"
+        },
+        {
+          "image": "acceso",
+          "title": "Una comuna, un punto",
+          "text": "¿Cómo se distribuyen las escuelas con desempeño alto? En lugar de mostrar solo un promedio, el gráfico ubica a cada comuna en una escala de 0 a 100 %. Dos filas separan educación básica y media. La marca nacional da una referencia sin ocultar los extremos.",
+          "alt": "Gráfico de puntos por comuna del porcentaje de establecimientos con desempeño alto en educación básica y media"
+        },
+        {
+          "image": "panel",
+          "title": "Qué esconde el promedio",
+          "text": "En «Tamaño de cursos», al elegir «Dependencia», los 28 estudiantes por curso se convierten en una línea de referencia. Las barras muestran 26 en establecimientos públicos, 31 en particulares subvencionados y 23 en particulares pagados. La fuente del Mineduc y el año quedan a la vista.",
+          "alt": "Panel de tamaño de cursos en áreas urbanas de Chile, con tres barras por dependencia y el promedio nacional de 28 estudiantes"
+        },
+        {
+          "image": "movil",
+          "mobile": true,
+          "title": "La misma pregunta en el teléfono",
+          "text": "En una pantalla angosta, la lista lateral de indicadores se convierte en un selector. Los filtros de territorio, desagregación y año quedan sobre el gráfico. La explicación pasa debajo, dejando todo el ancho disponible para comparar las barras.",
+          "alt": "Vista móvil del indicador de tamaño de cursos con filtros apilados y gráfico horizontal"
+        }
+      ],
+      "stack": [
+        { "name": "SvelteKit", "use": "Páginas y rutas propias para cada indicador. Se puede compartir un indicador directamente sin pasar por la portada." },
+        { "name": "Tailwind CSS", "use": "Estilos y cambios de disposición entre el panel de escritorio y los controles en una sola columna en móvil." },
+        { "name": "SVG", "use": "Gráficos, etiquetas e ilustraciones vectoriales que se ajustan al espacio disponible." }
+      ],
+      "sources": [
+        { "title": "Metodología y cobertura", "href": "https://www.mapadejusticiaeducacional.cl/metodologia/" },
+        { "title": "Quiénes participan", "href": "https://www.mapadejusticiaeducacional.cl/quienes-participan/" },
+        { "title": "Indicador: tamaño de cursos", "href": "https://www.mapadejusticiaeducacional.cl/dashboard/est_curso_rbd_urb/" }
+      ]
+    },
+    {
+      "id": "disenia",
+      "featured": true,
+      "title": "diseñIA",
+      "category": "Diseño web y docencia",
+      "type": "Guía de curso",
+      "date": "2026",
+      "course": "Inteligencia artificial generativa como motor para diseñar",
+      "client": "Escuela de Diseño UC",
+      "credits": "Frani B.",
+      "role": "Profesora",
+      "service": "clases-particulares",
+      "serviceLabel": "Clases particulares",
+      "description": "La guía del curso de IA generativa que dicto en la Escuela de Diseño UC. Reúne el calendario, las entregas y las herramientas que usamos en clase.",
+      "fullDescription": "«Profe, ¿qué hay que entregar para la clase 7 y cuánto vale?»",
+      "challenge": "El primer día de clases quiero que mis estudiantes entiendan el recorrido del semestre. La noche antes de una entrega, en cambio, necesitan una respuesta puntual. Por eso el cronograma y las evaluaciones están juntos, a un clic del menú de escritorio.",
+      "scope": "Segundo semestre de 2026",
+      "methodology": "En «Inteligencia artificial generativa como motor para diseñar» partimos con la identidad de una marca ficticia y terminamos con una plataforma para una organización sin fines de lucro. Con cada entrega pido una ficha técnica con los prompts, las herramientas y las iteraciones. Así podemos revisar qué propuso el modelo y qué decisiones tomó cada estudiante.",
+      "stats": [
+        { "value": "16", "label": "clases" },
+        { "value": "3", "label": "unidades" },
+        { "value": "22", "label": "herramientas" }
+      ],
+      "links": { "demo": "https://disenia.frani.be/" },
+      "coverPattern": "network",
+      "image": "portada",
+      "alt": "Portada de diseñIA con el nombre del curso, el horario y las fechas del semestre sobre una red de puntos",
+      "screens": [
+        {
+          "image": "cronograma",
+          "title": "Ubicar la clase 7",
+          "text": "El cronograma se lee por número, fecha o tema. Las franjas azules separan las unidades, así que también se puede buscar por etapa. La fila del martes 29 de septiembre marca el cierre de la primera: producción creativa.",
+          "alt": "Cronograma de diseñIA con la clase 7 resaltada, el 29 de septiembre, al final de la unidad de producción creativa"
+        },
+        {
+          "image": "entregas",
+          "title": "Una marca ficticia, el 35 % de la nota",
+          "text": "La primera tarjeta responde la pregunta: hay que crear la identidad de una marca ficticia para la clase 7. El porcentaje va arriba y la fecha, al pie. La ficha técnica tiene un espacio aparte porque se pide en todas las entregas.",
+          "alt": "Tarjetas de evaluación con los porcentajes y fechas de los proyectos, el ensayo y la participación, junto a la ficha técnica obligatoria"
+        },
+        {
+          "image": "herramientas",
+          "title": "Elegir con qué trabajar",
+          "text": "Para explorar una imagen, el grupo puede comparar Ideogram, Flux y Adobe Firefly. Cada herramienta tiene un ícono, una categoría y un enlace directo. Los ejercicios se pueden hacer con las opciones gratuitas.",
+          "alt": "Directorio de herramientas del curso con enlaces para trabajar con texto, imagen, video, audio y diseño"
+        },
+        {
+          "image": "movil",
+          "mobile": true,
+          "title": "Un objetivo a la vez",
+          "text": "En el teléfono, los seis objetivos caben en una lista desplegable. Al tocar «Diseñar y publicar interfaces con IA» se abre el recorrido desde la investigación con usuarios hasta la publicación del sitio, sin perder de vista los demás objetivos.",
+          "alt": "Vista móvil de los seis objetivos de aprendizaje con el de diseño y publicación de interfaces desplegado"
+        }
+      ],
+      "stack": [
+        { "name": "Astro", "use": "El programa, las fechas y los enlaces llegan en el HTML de una sola página. Cada sección tiene su propia dirección para compartirla con el curso." },
+        { "name": "CSS Grid", "use": "Las tarjetas de evaluación y el directorio de herramientas pasan de varias columnas en escritorio a una sola en el teléfono." },
+        { "name": "JavaScript", "use": "Controla los desplegables de los objetivos y dibuja la red de puntos animada de la portada con la API Canvas." }
+      ],
+      "sources": [
+        { "title": "Cronograma y entregas", "href": "https://disenia.frani.be/#cronograma" },
+        { "title": "Herramientas del curso", "href": "https://disenia.frani.be/#herramientas" },
+        { "title": "Uso ético de la IA", "href": "https://disenia.frani.be/#uso-etico-ia" }
+      ]
+    },
+    {
+      "id": "bajon-de-corpus",
+      "featured": true,
+      "title": "Bajón de Corpus",
+      "category": "Lingüística y visualización de datos",
+      "type": "Investigación lingüística",
+      "date": "2026",
+      "client": "Pontificia Universidad Católica de Chile",
+      "role": "Autoras",
+      "paper": {
+        "title": "‘Qué bajón, ¿hagamos un paper?’: Cambio semántico de bajón",
+        "authors": ["Renata Rivera", "Margarita De Pol", "Frani B."],
+        "keywords": ["cambio semántico", "metáforas conceptuales", "metonimia", "bajón", "análisis de corpus"],
+        "language": "es",
+        "pdf": "/documents/bajon-de-corpus.pdf"
+      },
+      "description": "¿Te ha dado un bajón? ¿Y te has comido uno? Con Renata Rivera y Margarita De Pol seguimos el rastro de esta palabra desde un diccionario de 1895 hasta Reddit.",
+      "fullDescription": "«…tengo una foto del bajón en el celu…». ¿Qué había en esa foto?",
+      "challenge": "La pista está unas palabras antes, en el mismo comentario de 2013: salame en rodajas, snacks y galletas. Al empezar el estudio pensábamos que la metáfora de estar «abajo» explicaría la mayoría de los usos de «bajón». Pero ¿cómo llegamos del desánimo a lo que había en la mesa?",
+      "scope": "«Bajón» en r/argentina",
+      "stats": [
+        { "value": "209", "label": "apariciones" },
+        { "value": "196", "label": "analizadas" },
+        { "value": "168", "label": "emocionales" }
+      ],
+      "image": "portada",
+      "alt": "Portada de Bajón de Corpus con la pregunta «Qué bajón, ¿hagamos un paper?» y el monograma de la B en marfil sobre borgoña",
+      "screens": [
+        {
+          "image": "corpus",
+          "title": "¿Qué es lo que baja?",
+          "text": "En 1895, el diccionario de Zerolo ya registraba «bajón» como una disminución. En el Corpus de Referencia del Español Actual (CREA) encontramos un bajón de temperatura. En Reddit, alguien cuenta que empezar la universidad «fue un bajón». Ahí lo que baja es el ánimo.",
+          "alt": "Dos ejemplos de «bajón»: el descenso de la temperatura en Clarín en 1979 y el desánimo al empezar la universidad en r/argentina en 2013"
+        },
+        {
+          "image": "sentidos",
+          "title": "Una marca por cada uso",
+          "text": "De las 209 apariciones en r/argentina, descartamos 13. A once les faltaba contexto, una era un enlace y otra correspondía a un hablante de España. En 168 de los 196 casos que analizamos, «bajón» expresa tristeza, desánimo o decepción. Es el 85,71 % de esta muestra.",
+          "alt": "Gráfico de 196 casos de «bajón» en r/argentina: 168 emocionales, 12 de comida, 8 de hambre y 8 con otros significados"
+        },
+        {
+          "image": "metonimia",
+          "title": "Del hambre a la comida",
+          "text": "Alguien recomienda una oblea «para quitar el bajón». En ese ejemplo, «bajón» es el hambre. En la foto del celu, en cambio, es la comida. Nuestra propuesta es que el nombre del problema pasó a nombrar también su solución. A esa relación la llamamos metonimia.",
+          "alt": "Unos cubiertos y un sándwich ilustran la diferencia entre «quitar el bajón» y tener «una foto del bajón»"
+        },
+        {
+          "image": "identidad",
+          "title": "Una identidad para el estudio",
+          "text": "La B del monograma une la portada y las láminas. La guía combina el borgoña y el marfil con dos tipografías: Cormorant Garamond para los títulos e Inter para leer los datos. En el gráfico, las formas y las etiquetas permiten distinguir los significados sin depender del color.",
+          "alt": "Monograma de la B y logotipo de Bajón junto a las tipografías Cormorant Garamond e Inter y la paleta de colores del estudio"
+        }
+      ],
+      "stack": [
+        { "name": "Python", "use": "Buscamos «bajón» y «bajon», con y sin tilde, en publicaciones y comentarios de Reddit a través de la API de PullPush. Después anonimizamos los textos." },
+        { "name": "SQLite", "use": "Organizamos los textos por comunidad, fecha y tipo de publicación. Conservamos los emojis, las comillas y los signos de exclamación para leer cada uso en contexto." },
+        { "name": "LancsBox X", "use": "Contamos las apariciones de «bajón» entre las 40.267 unidades de texto de r/argentina. Para saber qué significaba cada una, volvimos a leer las frases." }
+      ],
+      "methodology": "Con el método MIPVU comparamos el significado básico de «bajón» con el que tenía en cada frase. El modelo de Rivano nos ayudó a describir relaciones como la que une «abajo» y «triste». Para explicar los sentidos más recientes, además de la metáfora, identificamos procesos de especialización, generalización y metonimia.",
+      "sources": [
+        { "title": "Tabla 6 del paper (PDF)", "href": "/documents/bajon-de-corpus.pdf#page=10" },
+        { "title": "CREA de la RAE", "href": "https://www.rae.es/banco-de-datos/crea" },
+        { "title": "LancsBox X", "href": "https://lancsbox.lancs.ac.uk/" }
+      ]
+    }
+  ]
+}

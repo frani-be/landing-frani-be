@@ -1,0 +1,60 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; measurementId: string }
+const { lang, measurementId } = Astro.props;
+const copy = {
+  es: {
+    settings: 'Preferencias de analítica',
+    notice: '¿Me permites usar cookies de Google Analytics para medir visitas y clics? No envío a Google lo que escribes en el formulario.',
+    decline: 'No, gracias',
+    accept: 'Permitir',
+  },
+  en: {
+    settings: 'Analytics preferences',
+    notice: 'May I use Google Analytics cookies to measure visits and clicks? I don’t share what you type in the contact form with Google.',
+    decline: 'No, thanks',
+    accept: 'Allow',
+  },
+}[lang];
+---
+
+<button id="analytics-settings" type="button" aria-controls="analytics-choice" aria-expanded="false" hidden>
+  {copy.settings}
+</button>
+<aside id="analytics-choice" aria-label={copy.settings} data-id={measurementId} hidden>
+  <p>{copy.notice}</p>
+  <div>
+    <button class="btn btn-secondary" type="button" value="denied">{copy.decline}</button>
+    <button class="btn btn-primary" type="button" value="granted">{copy.accept}</button>
+  </div>
+</aside>
+
+<script>
+  import { initAnalytics } from '../scripts/analytics';
+
+  const choice = document.getElementById('analytics-choice');
+  if (choice) initAnalytics(choice);
+</script>
+
+<style>
+  #analytics-settings { text-decoration: underline; text-underline-offset: .3em; padding: .5rem; }
+  #analytics-settings:focus-visible { outline-color: var(--gold); }
+  aside {
+    position: fixed;
+    inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
+    z-index: 12;
+    width: min(25rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 1.3rem;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 1.3rem;
+    box-shadow: 0 10px 40px #21112f29;
+    background: var(--color-surface);
+    color: var(--color-custom-black);
+    font: 450 1rem/1.45 var(--font-primary);
+  }
+  aside div { display: flex; margin-top: 1rem; gap: .75rem; }
+  aside .btn { flex: 1; padding: .65rem; font-size: .95rem; min-height: 2.8rem; }
+</style>

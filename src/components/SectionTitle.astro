@@ -2,29 +2,46 @@
 interface Props {
   title: string;
   subtitle?: string;
-  tag?: string;
-  class?: string;
-  reveal?: boolean;
-  dark?: boolean;
+  color?: 'purple' | 'coral' | 'mint' | 'gold';
 }
 
-const {
-  title,
-  subtitle,
-  tag,
-  class: extraClass = '',
-  reveal = true,
-  dark = false,
-} = Astro.props;
+const { title, subtitle, color = 'purple' } = Astro.props;
 ---
 
-<div
-  class:list={['section-title-wrapper', extraClass]}
-  data-reveal={reveal || undefined}
->
-  {tag && <span class:list={['section-tag', dark && 'section-tag--dark']}>{tag}</span>}
-  <h2 class:list={['section-title-front', dark && 'section-title-front--dark']}>{title}</h2>
-  {subtitle && (
-    <p class:list={['section-title-subtitle', dark && 'section-title-subtitle--dark']}>{subtitle}</p>
-  )}
+<div class="section-heading">
+  <h2>
+    <svg class={color} width="42" height="42" viewBox="163.2 0.1 18.2 18.2" fill="currentColor" aria-hidden="true">
+      <use href="/images/icons.svg#logo-star" />
+    </svg>
+    {title}
+  </h2>
+  <slot />
+  {subtitle && <p>{subtitle}</p>}
 </div>
+
+<style>
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .8rem 1rem;
+    margin-bottom: clamp(1.6rem, 2.9vw, 2.75rem);
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: .32em;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+  }
+  svg { flex: none; width: .8em; height: .8em; transform: rotate(-13deg); }
+  .purple { color: var(--color-accent-text); }
+  .coral { color: var(--coral); }
+  .mint { color: var(--teal); }
+  .gold { color: var(--gold); }
+  p { flex-basis: 100%; color: var(--color-custom-dark-gray); }
+  @media (max-width: 640px) {
+    .section-heading { gap: .25rem; }
+    h2 { font-size: clamp(1.68rem, 7.35vw, 2.2rem); }
+  }
+</style>

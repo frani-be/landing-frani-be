@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import ArrowIcon from './ArrowIcon.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { serviceIcons } from '../scripts/serviceIcons';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const services = [
+  {
+    slug: 'desarrollo-web',
+    es: ['Desarrollo web', 'Diseño y programo tu sitio para que cargue rápido, sea accesible y puedas editarlo sin depender de mí.'],
+    en: ['Web development', 'I design and build fast, accessible websites that you can update on your own.'],
+  },
+  {
+    slug: 'estrategia-ux',
+    es: ['Estrategia UX', 'Investigo dónde se traban las personas al usar tu producto y pruebo soluciones con prototipos.'],
+    en: ['UX strategy', 'I find out where people get stuck using your product, then test solutions with prototypes.'],
+  },
+  {
+    slug: 'clases-particulares',
+    es: ['Clases particulares', 'Aprendemos diseño, UX o front-end a tu ritmo, con sesiones en vivo y un proyecto que te interese.'],
+    en: ['Private lessons', 'Learn design, UX or front-end development at your own pace with live sessions built around a project you care about.'],
+  },
+] as const;
+---
+
+<div class="service-grid">
+  {services.map(({ slug, [lang]: [title, text] }, i) => (
+    <a
+      class="service-card" href={localePath(`/servicios/${slug}`, lang)}
+      data-event="view_service" data-label={slug} data-spotlight data-reveal data-reveal-delay={i * 65}
+    >
+      <Image src={serviceIcons[slug]} width={104} densities={[1, 2]} alt="" loading="lazy" />
+      <h3>{title}</h3>
+      <p>{text}</p>
+      <span class="text-link">
+        {t(lang, 'services.details')}<ArrowIcon name="right" class="btn-arrow btn-arrow--right" />
+      </span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 1.4rem clamp(1.45rem, 2.4vw, 2.4rem) 1.5rem;
+  }
+  .service-card:hover {
+    border-color: var(--color-border-hover);
+    background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 10%), #9460fa17, transparent);
+  }
+  img { width: clamp(5rem, 7.8vw, 7rem); height: auto; transform: rotate(-4deg); transition: transform .3s; }
+  .service-card:hover img { transform: rotate(3deg) translateY(-4px); }
+  h3 { font-size: clamp(1.45rem, 2vw, 1.84rem); margin: 1.1rem 0 .8rem; }
+  p { font-size: 1rem; color: var(--color-custom-dark-gray); margin-bottom: 1.1rem; }
+  .text-link { margin-top: auto; }
+  @media (max-width: 800px) {
+    .service-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .service-card { display: grid; grid-template-columns: 5rem 1fr; column-gap: 1.25rem; }
+    h3, p { margin: 0 0 .55rem; }
+    img { grid-row: 1/4; }
+    .text-link { justify-self: start; }
+  }
+  @media (max-width: 480px) {
+    .service-card { padding: 1.25rem; grid-template-columns: 3.4rem 1fr; column-gap: .7rem; align-items: center; }
+    h3 { margin: 0; font-size: 1.32rem; }
+    img { grid-row: 1; }
+    p, .text-link { grid-column: span 2; }
+    p { margin-top: .85rem; }
+  }
+</style>

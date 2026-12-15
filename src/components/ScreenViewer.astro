@@ -1,0 +1,80 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; cover: string }
+const { lang, cover } = Astro.props;
+const copy = {
+  es: { close: 'Cerrar imagen', prev: 'Imagen anterior', next: 'Imagen siguiente', full: 'Tamaño original' },
+  en: { close: 'Close image', prev: 'Previous image', next: 'Next image', full: 'Full size' },
+}[lang];
+---
+
+<dialog id="screen-viewer" aria-labelledby="screen-title">
+  <div class="viewer-inner">
+    <div class="caption">
+      <p id="screen-title" aria-live="polite"></p>
+      <button type="button" aria-label={copy.close} class="close" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="image"></div>
+    <div class="controls">
+      <button type="button" class="prev" aria-label={copy.prev} data-event="screenshot_step" data-label="previous"><ArrowIcon name="left" /></button>
+      <a class="text-link" href={cover} target="_blank" rel="noopener noreferrer" data-event="screenshot_full">
+        {copy.full}<ArrowIcon name="upRight" />
+      </a>
+      <button type="button" class="next" aria-label={copy.next} data-event="screenshot_step" data-label="next"><ArrowIcon name="right" /></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const screens = [...document.querySelectorAll<HTMLAnchorElement>('[data-screen]')];
+  const viewer = document.querySelector<HTMLDialogElement>('#screen-viewer')!;
+  const title = viewer.querySelector('p')!;
+  const full = viewer.querySelector('a')!;
+  const prev = viewer.querySelector<HTMLButtonElement>('.prev')!;
+  const next = viewer.querySelector<HTMLButtonElement>('.next')!;
+  const image = new Image();
+  let current = 0;
+
+  function show(index: number) {
+    current = (index + screens.length) % screens.length;
+    const screen = screens[current];
+    title.textContent = `${current + 1} / ${screens.length} · ${screen.dataset.screen}`;
+    image.alt = screen.querySelector('img')!.alt;
+    image.src = full.href = screen.href;
+    full.dataset.label = screen.dataset.label;
+    if (!viewer.open) {
+      viewer.querySelector('.image')!.append(image);
+      viewer.showModal();
+    }
+  }
+
+  screens.forEach((screen, index) => screen.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !viewer.showModal) return;
+    e.preventDefault();
+    show(index);
+  }));
+  viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') prev.click();
+    if (e.key === 'ArrowRight') next.click();
+  });
+</script>
+
+<style>
+  dialog { margin: auto; color: var(--color-custom-black); background: var(--color-surface); border-radius: 1.25rem; width: min(94vw, 1400px); max-height: 95dvh; }
+  dialog::backdrop { background: #1c142ce0; }
+  .viewer-inner { padding: .6rem; }
+  .caption, .controls { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .4rem; }
+  .caption { font-weight: 650; font-size: clamp(.88rem, 1.3vw, 1.1rem); padding-left: 1rem; }
+  .controls { padding-bottom: 0; }
+  button { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--color-surface-muted); flex: none; }
+  button:hover { background: var(--color-custom-purple); color: #fff; }
+  .image :global(img) { display: block; margin-inline: auto; width: auto; max-height: 73dvh; border-radius: .65rem; }
+</style>
