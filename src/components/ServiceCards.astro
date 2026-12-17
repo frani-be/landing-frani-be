@@ -4,8 +4,8 @@ import ArrowIcon from './ArrowIcon.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
 import { serviceIcons } from '../scripts/serviceIcons';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
 const services = [
   {
     slug: 'desarrollo-web',
@@ -25,18 +25,19 @@ const services = [
 ] as const;
 ---
 
-<div class="service-grid">
+<div class:list={{ 'service-grid': !compact, 'service-list': compact }}>
   {services.map(({ slug, [lang]: [title, text] }, i) => (
     <a
-      class="service-card" href={localePath(`/servicios/${slug}`, lang)}
-      data-event="view_service" data-label={slug} data-spotlight data-reveal data-reveal-delay={i * 65}
+      class:list={{ 'service-card': !compact }} href={localePath(`/servicios/${slug}`, lang)}
+      data-event="view_service" data-label={slug} data-spotlight={!compact || undefined} data-reveal data-reveal-delay={i * 65}
     >
-      <Image src={serviceIcons[slug]} width={104} densities={[1, 2]} alt="" loading="lazy" />
+      {compact ? <span class="number">0{i + 1}</span>
+        : <Image src={serviceIcons[slug]} width={104} densities={[1, 2]} alt="" loading="lazy" />}
       <h3>{title}</h3>
       <p>{text}</p>
-      <span class="text-link">
+      {compact ? <ArrowIcon name="upRight" class="btn-arrow" /> : <span class="text-link">
         {t(lang, 'services.details')}<ArrowIcon name="right" class="btn-arrow btn-arrow--right" />
-      </span>
+      </span>}
     </a>
   ))}
 </div>
@@ -75,4 +76,16 @@ const services = [
     p, .text-link { grid-column: span 2; }
     p { margin-top: .85rem; }
   }
+  .service-list a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: .7rem clamp(.85rem, 2vw, 2rem);
+    align-items: center;
+  }
+  .service-list a + a { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--color-border-soft); }
+  .number { font: 500 .8rem var(--font-mono); color: var(--color-accent-text); }
+  .service-list h3 { font: 500 clamp(1.4rem, 2.2vw, 2rem)/1.1 var(--font-primary); margin: 0; }
+  .service-list p { margin: 0; grid-area: 2/2; max-width: 33rem; }
+  .service-list :global(svg) { font-size: 1.4rem; }
+  .service-list a:hover { color: var(--color-accent-text); }
 </style>

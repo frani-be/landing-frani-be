@@ -114,4 +114,15 @@ const { lang = 'es' } = Astro.props;
   .contact-input::placeholder { color: #ddd5e9; opacity: .9; }
   form .btn { background: #d7baff; }
   form .btn:hover { background: #e7d6ff; }
+  :global(.home) .contact-section { background: #191a20; }
+  :global(.home) h2 { font: 400 clamp(4rem, 7.4vw, 6.6rem)/1 var(--font-display); letter-spacing: -.03em; }
+  :global(.home) h2 svg { display: none; }
+  :global(.home) .contact-input {
+    background: none;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    padding-inline: 0;
+  }
+  :global(.home) form .btn { color: white; background: var(--color-custom-purple); }
+  :global(.home) form .btn:hover { background: var(--color-custom-purple-dark); }
 </style>

@@ -161,6 +161,33 @@ const active = basePath.split('/')[1];
   .sun { color: var(--gold); fill: currentColor; }
   .contact-desktop { padding: .72rem 1.25rem; font-size: .96rem; min-height: 2.8rem; gap: .45rem; }
   .contact-desktop:hover { background: var(--color-custom-purple); color: #fff; }
+  :global(.home) .brand { color: var(--color-custom-black); }
+  :global(.home) .brand svg { width: 7.1rem; }
+  :global(.home) .nav-link { font-weight: 500; font-size: .94rem; }
+  :global(.home) .pencil { display: none; }
+  :global(.home) .nav-link[aria-current]::before {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: currentColor;
+    position: absolute;
+    top: calc(50% - .2rem);
+    left: -.8rem;
+  }
+  :global(.home) .languages { font: 500 .78rem var(--font-mono); }
+  :global(.home) .moon { fill: none; color: currentColor; }
+  :global(.home) .contact-desktop {
+    background: none;
+    border: 1px solid;
+    color: var(--color-custom-black);
+    min-height: 2.6rem;
+    padding: .6rem 1.13rem;
+  }
+  :global(.home) .contact-desktop:hover {
+    background: var(--color-custom-black);
+    color: var(--color-page);
+  }
   #nav-toggle, .contact-mobile, .close-icon, [aria-expanded=true] .open-icon,
   :global(html.dark) .moon, :global(html:not(.dark)) .sun { display: none; }
   [aria-expanded=true] .close-icon { display: block; }
@@ -187,7 +214,7 @@ const active = basePath.split('/')[1];
     .nav-link { font-size: 1.08rem; }
   }
   @media (max-width: 360px) {
-    .brand svg { width: 5.7rem; }
+    .brand svg, :global(.home) .brand svg { width: 5.7rem; }
     .nav-inner, .nav-tools { gap: .1rem; }
   }
   @media (scripting: none) {

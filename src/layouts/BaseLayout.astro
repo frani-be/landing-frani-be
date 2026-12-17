@@ -158,7 +158,7 @@ const jsonLd = {
     <link href="/favicons/icon.svg" rel="mask-icon" color="#7542df" />
   </head>
 
-  <body>
+  <body class:list={{ home: !section }}>
     <a href="#contenido" class="skip-link">{t(lang, 'a11y.skip')}</a>
     <Navigation lang={lang} basePath={basePath} />
     <main id="contenido">

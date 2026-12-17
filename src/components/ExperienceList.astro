@@ -11,7 +11,7 @@ const Entry = preview ? 'div' : 'details';
 const Trigger = preview ? 'a' : 'summary';
 ---
 
-<div class="list-view" id="list-container">
+<div class:list={['list-view', { preview }]} id="list-container">
   {items.map(item => (
     <Entry
       id={`exp-${item.id}`} class="experience" style={`--category-color:${item.color}`}
@@ -78,6 +78,14 @@ const Trigger = preview ? 'a' : 'summary';
     padding: .36rem .8rem;
   }
   .l-item:hover { color: var(--color-accent-text); }
+  .preview .l-title { font-family: var(--font-primary); font-weight: 550; }
+  .preview .category {
+    background: none;
+    color: var(--color-accent-text);
+    padding-inline: 0;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
   .l-item :global(.l-arrow) { transition: transform .2s ease; }
   .l-item:hover :global(.l-arrow) { transform: translateX(3px); }
   .point { padding-left: 1.15rem; position: relative; }
