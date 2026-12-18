@@ -192,6 +192,69 @@
         { "title": "RAE’s CREA corpus", "href": "https://www.rae.es/banco-de-datos/crea" },
         { "title": "LancsBox X", "href": "https://lancsbox.lancs.ac.uk/" }
       ]
+    },
+    {
+      "id": "chamullo-chileno",
+      "featured": true,
+      "title": "Chamullo chileno",
+      "category": "Editorial design and front-end development",
+      "type": "Interactive digital notebook",
+      "date": "2026",
+      "client": "Personal project",
+      "role": "Design and development",
+      "credits": "Frani B.",
+      "description": "An illustrated, interactive notebook tracing the history of six Chilean words, from the beetle that buzzes to the chamullo meant to persuade.",
+      "fullDescription": "What could a beetle, a wooden wedge and a conversation in Caló possibly have in common?",
+      "challenge": "I wanted to tell the story of everyday words without turning their history into a lecture. I designed a digital book that opens, turns pages and gives each word its own chapter. Sources separate documented origins from folk theories, while the illustrations keep the journey warm and playful.",
+      "scope": "First edition",
+      "stats": [
+        { "value": "6", "label": "words" },
+        { "value": "12", "label": "pages" },
+        { "value": "1", "label": "chamullado notebook" }
+      ],
+      "image": "portada",
+      "alt": "Purple Chamullo chileno cover with a mouse standing on a dictionary and symbols from the notebook’s six words",
+      "screens": [
+        {
+          "image": "pololo",
+          "title": "A book that opens",
+          "text": "The cover swings open to reveal the first chapter. Each word gets an illustrated page and a documentary page with its earlier meaning, current use and a link to the source.",
+          "alt": "Chamullo chileno open on the Pololo chapter, with a couple, a beetle beside a streetlamp and the title El pololo zumba"
+        },
+        {
+          "image": "cachai",
+          "title": "¿Cachai o no cachai?",
+          "text": "When an origin is disputed, the notebook says so. The entry for cachai presents both the English to catch hypothesis and its possible link to the old Spanish verbs catar and catear.",
+          "alt": "Cachai chapter with a woman, speech bubbles and the title ¿Cachai o no cachai?"
+        },
+        {
+          "image": "chamullo",
+          "title": "A slightly chamullado ending",
+          "text": "The final word reveals the whole joke: the sources are real, while the tone is pure chamullo. The project’s name also becomes the narrative ending.",
+          "alt": "Chamullo chapter with two people talking at a café and a ribbon of flowers flowing from one speaker’s mouth"
+        },
+        {
+          "image": "movil",
+          "mobile": true,
+          "title": "The notebook fits in your pocket, too",
+          "text": "On small screens, the tabs move to the top and the book becomes a vertical reading experience. Touch gestures work as well.",
+          "alt": "Chamullo chileno cover adapted to a phone screen"
+        }
+      ],
+      "stack": [
+        { "name": "HTML", "use": "I built a semantic, accessible structure that supports tabs, buttons, keyboard navigation and touch gestures." },
+        { "name": "CSS", "use": "I drew the book, cloth cover, pages and transitions. The layout changes format on mobile while keeping the same editorial identity." },
+        { "name": "JavaScript", "use": "I programmed page turns, cover opening and closing, keyboard focus and each chapter’s color palette without dependencies." }
+      ],
+      "methodology": "I began with words that offered a clear visual contrast between earlier and current meanings. I checked definitions in the Diccionario de la lengua española and Diccionario de americanismos against linguistic sources. Popular explanations without documentary support are presented as hypotheses or folklore, never as confirmed etymologies.",
+      "sources": [
+        { "title": "Visit Chamullo chileno", "href": "https://chamullochileno.cl/" },
+        { "title": "Diccionario de la lengua española", "href": "https://dle.rae.es/" },
+        { "title": "Diccionario de americanismos", "href": "https://www.asale.org/damer/" }
+      ],
+      "links": {
+        "demo": "https://chamullochileno.cl/"
+      }
     }
   ]
 }

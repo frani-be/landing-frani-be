@@ -192,6 +192,69 @@
         { "title": "CREA de la RAE", "href": "https://www.rae.es/banco-de-datos/crea" },
         { "title": "LancsBox X", "href": "https://lancsbox.lancs.ac.uk/" }
       ]
+    },
+    {
+      "id": "chamullo-chileno",
+      "featured": true,
+      "title": "Chamullo chileno",
+      "category": "Diseño editorial y desarrollo front-end",
+      "type": "Cuaderno digital interactivo",
+      "date": "2026",
+      "client": "Proyecto personal",
+      "role": "Diseño y desarrollo",
+      "credits": "Frani B.",
+      "description": "Un cuaderno ilustrado e interactivo que sigue la historia de seis palabras chilenas, desde el pololo que zumba hasta el chamullo que intenta convencer.",
+      "fullDescription": "¿Qué tenían en común un escarabajo, una cuña de madera y una conversación en caló?",
+      "challenge": "Quería contar el cambio de sentido de palabras cotidianas sin convertir su historia en una clase. Diseñé un libro digital que se abre, pasa páginas y organiza cada palabra como un capítulo. Las fuentes distinguen los orígenes documentados de las teorías populares, mientras las ilustraciones hacen que la exploración se sienta cercana y juguetona.",
+      "scope": "Primera edición",
+      "stats": [
+        { "value": "6", "label": "palabras" },
+        { "value": "12", "label": "páginas" },
+        { "value": "1", "label": "cuaderno chamullado" }
+      ],
+      "image": "portada",
+      "alt": "Portada morada de Chamullo chileno con un ratón sobre un diccionario y símbolos de las seis palabras del cuaderno",
+      "screens": [
+        {
+          "image": "pololo",
+          "title": "Un libro que se abre",
+          "text": "La tapa gira para revelar el primer capítulo. Cada palabra tiene una página ilustrada y otra documental, con su sentido anterior, el uso actual y un enlace a la fuente.",
+          "alt": "Chamullo chileno abierto en el capítulo Pololo, con una pareja, un insecto junto a un farol y el título El pololo zumba"
+        },
+        {
+          "image": "cachai",
+          "title": "¿Cachai o no cachai?",
+          "text": "Cuando un origen está en discusión, el cuaderno lo dice. En «cachai» conviven la hipótesis del inglés to catch y la relación con los antiguos verbos catar y catear.",
+          "alt": "Capítulo Cachai con una mujer, globos de conversación y el título ¿Cachai o no cachai?"
+        },
+        {
+          "image": "chamullo",
+          "title": "Un remate medio chamullado",
+          "text": "La última palabra revela el juego completo: las fuentes son reales y el tono es puro chamullo. Así, el nombre también funciona como cierre narrativo del recorrido.",
+          "alt": "Capítulo Chamullo con dos personas conversando en un café y una cinta de flores que sale de la boca de una de ellas"
+        },
+        {
+          "image": "movil",
+          "mobile": true,
+          "title": "El cuaderno también cabe en el bolsillo",
+          "text": "En pantallas pequeñas, las pestañas pasan arriba y el libro se transforma en una lectura vertical. También se puede recorrer con gestos táctiles.",
+          "alt": "Portada de Chamullo chileno adaptada a la pantalla de un teléfono"
+        }
+      ],
+      "stack": [
+        { "name": "HTML", "use": "Construí una estructura semántica y accesible para recorrer el cuaderno con pestañas, botones, teclado y gestos táctiles." },
+        { "name": "CSS", "use": "Dibujé el libro, la tapa de tela, las páginas y sus transiciones. El diseño cambia de formato en móvil sin perder la identidad editorial." },
+        { "name": "JavaScript", "use": "Programé el paso de páginas, la apertura y cierre de la tapa, el foco del teclado y el cambio de paleta de cada capítulo sin dependencias." }
+      ],
+      "methodology": "Partí por palabras que tienen un contraste visual claro entre su sentido anterior y el actual. Contrasté las definiciones del Diccionario de la lengua española y el Diccionario de americanismos con bibliografía lingüística. Las explicaciones populares sin respaldo documental aparecen como hipótesis o leyendas, no como etimologías confirmadas.",
+      "sources": [
+        { "title": "Visitar Chamullo chileno", "href": "https://chamullochileno.cl/" },
+        { "title": "Diccionario de la lengua española", "href": "https://dle.rae.es/" },
+        { "title": "Diccionario de americanismos", "href": "https://www.asale.org/damer/" }
+      ],
+      "links": {
+        "demo": "https://chamullochileno.cl/"
+      }
     }
   ]
 }
